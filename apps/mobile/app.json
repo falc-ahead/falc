@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "FALC",
+    "slug": "falc",
+    "version": "1.0.0",
+    "scheme": "falc",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "description": "Transformez vos courriers administratifs en Facile À Lire et à Comprendre. Zéro donnée stockée.",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "fr.falc.app",
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "NSCameraUsageDescription": "FALC utilise l'appareil photo uniquement pour lire le courrier que vous photographiez. L'image est traitée en mémoire puis oubliée : aucune photo n'est enregistrée.",
+        "NSPhotoLibraryUsageDescription": "FALC accède à vos photos uniquement pour lire le courrier que vous choisissez. Aucune image n'est enregistrée ni conservée."
+      }
+    },
+    "android": {
+      "package": "fr.falc.app",
+      "permissions": ["CAMERA"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "lang": "fr"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "FALC utilise l'appareil photo uniquement pour lire le courrier que vous photographiez. L'image est traitée en mémoire puis oubliée : aucune photo n'est enregistrée.",
+          "photosPermission": "FALC accède à vos photos uniquement pour lire le courrier que vous choisissez. Aucune image n'est enregistrée ni conservée."
+        }
+      ]
+    ]
+  }
+}

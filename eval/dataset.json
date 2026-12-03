@@ -1,0 +1,994 @@
+[
+  {
+    "id": "caf-01",
+    "category": "caf",
+    "sender": "Caisse d'allocations familiales de la Gironde",
+    "sourceText": "Caisse d'allocations familiales de la Gironde\nService recouvrement\n12 rue des Tamaris, 33000 Bordeaux\n\nMadame Aïcha Benali\nNuméro allocataire : 33-2026-18457\nNIR : 2 91 06 33 184 572 21\nCourriel : aicha.benali@example.fr\nTéléphone : 05 56 12 34 56\n\nBordeaux, le 9 mars 2026\n\nObjet : notification de trop-perçu — aide au logement\n\nMadame,\n\nÀ la suite du contrôle de votre dossier, nous constatons un trop-perçu de 845,00 € au titre de l'aide personnalisée au logement (APL) pour la période du 1er février 2026 au 31 mars 2026. Ce montant reste dû malgré vos observations.\n\nVous devez rembourser cette somme avant le 30 avril 2026. À défaut, une retenue de 40,00 € sera effectuée chaque mois sur votre allocation. En l'absence de régularisation, le dossier sera transmis au service recouvrement.\n\nPour toute question, contactez le 05 56 12 34 56 ou écrivez à caf-recouvrement@example.fr.",
+    "demoDocument": {
+      "title": "Rembourser un trop-perçu de 845,00 €",
+      "sender": "CAF de la Gironde",
+      "urgency": "haute",
+      "summary": [
+        "Bonjour Madame Aïcha Benali.",
+        "La CAF vous demande de rembourser 845,00 €.",
+        "Vous avez reçu trop d'aide au logement (APL).",
+        "Vous devez payer avant le 30 avril 2026."
+      ],
+      "sections": [
+        {
+          "icon": "📅",
+          "heading": "Ce qui s'est passé",
+          "lines": [
+            "La CAF a écrit le 9 mars 2026.",
+            "Elle a versé trop d'aide du 1er février 2026 au 31 mars 2026.",
+            "La somme à rembourser est de 845,00 €."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Remboursez 845,00 € avant le 30 avril 2026.",
+            "Sinon, la CAF prendra 40,00 € par mois sur votre aide.",
+            "Téléphonez au 05 56 12 34 56 pour en parler."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Rembourser le trop-perçu",
+          "deadline": "30/04/2026",
+          "contact": "05 56 12 34 56",
+          "requiredDocs": [
+            "Votre avis d'imposition",
+            "Un justificatif de paiement"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Demander un délai de paiement",
+          "deadline": null,
+          "contact": "caf-recouvrement@example.fr",
+          "requiredDocs": [
+            "Une lettre expliquant votre situation"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "CAF",
+          "simpleExplanation": "Caisse d'allocations familiales."
+        },
+        {
+          "term": "APL",
+          "simpleExplanation": "Aide personnalisée au logement."
+        },
+        {
+          "term": "Trop-perçu",
+          "simpleExplanation": "Somme d'argent versée en trop."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-02-01",
+      "2026-03-09",
+      "2026-03-31",
+      "2026-04-30"
+    ],
+    "expectedAmounts": [
+      "4000",
+      "84500"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "mdph-02",
+    "category": "mdph",
+    "sender": "Maison départementale des personnes handicapées du Finistère",
+    "sourceText": "Maison départementale des personnes handicapées du Finistère\nService instruction des dossiers\n8 rue de Kérampont, 29200 Brest\n\nMonsieur Yann Le Goff\nDossier MDPH : 29-2025-77412\nNIR : 1 87 10 29 774 126 08\nCourriel : yann.le-goff@example.fr\nTéléphone : 02 98 44 21 76\n\nBrest, le 14 janvier 2026\n\nObjet : dossier MDPH incomplet — pièces complémentaires\n\nMonsieur,\n\nNous avons reçu votre demande de prestation de compensation du handicap (PCH) le 18 décembre 2025. Votre dossier est incomplet : il manque un justificatif de domicile de moins de 3 mois, la copie de votre carte d'invalidité et le formulaire CERFA n° 15692*01 signé.\n\nSans ces pièces, l'instruction ne pourra pas aboutir. Vous disposez d'un délai de 3 mois, soit jusqu'au 14 avril 2026, pour nous les transmettre. Passé ce délai, votre demande sera classée sans suite.\n\nUne aide de 75,00 € pour vos frais de déplacement peut être demandée. Pour toute question, appelez le 02 98 44 21 76 ou écrivez à mdph-pieces@example.fr.",
+    "demoDocument": {
+      "title": "Votre dossier MDPH est incomplet",
+      "sender": "MDPH du Finistère",
+      "urgency": "haute",
+      "summary": [
+        "La MDPH a reçu votre demande de PCH le 18 décembre 2025.",
+        "Il manque trois documents pour étudier votre dossier.",
+        "Vous avez jusqu'au 14 avril 2026 pour les envoyer."
+      ],
+      "sections": [
+        {
+          "icon": "✉️",
+          "heading": "Le courrier de la MDPH",
+          "lines": [
+            "La MDPH vous a écrit le 14 janvier 2026."
+          ]
+        },
+        {
+          "icon": "📎",
+          "heading": "Les documents à envoyer",
+          "lines": [
+            "Un justificatif de domicile de moins de 3 mois.",
+            "La copie de votre carte d'invalidité.",
+            "Le formulaire CERFA n° 15692*01, signé."
+          ]
+        },
+        {
+          "icon": "📅",
+          "heading": "Ce qui se passe sans réponse",
+          "lines": [
+            "Sans ces documents, la MDPH ne peut pas étudier votre demande.",
+            "Après le 14 avril 2026, votre dossier sera fermé.",
+            "Vous pouvez demander une aide de 75,00 € pour vos déplacements."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Envoyer les trois documents",
+          "deadline": "14/04/2026",
+          "contact": "02 98 44 21 76",
+          "requiredDocs": [
+            "Un justificatif de domicile",
+            "Votre carte d'invalidité",
+            "Le formulaire CERFA signé"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Téléphoner à la MDPH",
+          "deadline": null,
+          "contact": "mdph-pieces@example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "MDPH",
+          "simpleExplanation": "Maison départementale des personnes handicapées."
+        },
+        {
+          "term": "PCH",
+          "simpleExplanation": "Prestation de compensation du handicap."
+        },
+        {
+          "term": "CERFA",
+          "simpleExplanation": "Formulaire officiel de l'administration."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2025-12-18",
+      "2026-01-14",
+      "2026-04-14"
+    ],
+    "expectedAmounts": [
+      "7500"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "cpam-03",
+    "category": "cpam",
+    "sender": "Caisse primaire d'assurance maladie du Val-de-Marne",
+    "sourceText": "Caisse primaire d'assurance maladie du Val-de-Marne\nService des prestations en espèces\n5 avenue du Général de Gaulle, 94000 Créteil\n\nMadame Fatoumata Diallo\nNuméro de dossier : 94-2026-53218\nNIR : 2 79 11 94 532 184 77\nCourriel : fatoumata.diallo@example.fr\nTéléphone : 01 49 81 22 34\n\nCréteil, le 3 février 2026\n\nObjet : arrêt de travail — indemnités journalières\n\nMadame,\n\nNous avons reçu votre arrêt de travail du 26 janvier 2026. Vos indemnités journalières seront versées à compter du 29 janvier 2026, après application d'un délai de carence de 3 jours.\n\nLe montant journalier est de 32,45 €. Le premier versement de 486,75 € interviendra le 12 février 2026. En cas d'arrêt prolongé, transmettez le nouvel avis à votre caisse sous 48 heures.\n\nPour toute question, contactez le 01 49 81 22 34 ou écrivez à cpam-ij@example.fr.",
+    "demoDocument": {
+      "title": "Vos indemnités journalières sont versées",
+      "sender": "CPAM du Val-de-Marne",
+      "urgency": "moyenne",
+      "summary": [
+        "La CPAM a reçu votre arrêt de travail du 26 janvier 2026.",
+        "Vos indemnités commencent le 29 janvier 2026.",
+        "Le premier versement de 486,75 € arrive le 12 février 2026."
+      ],
+      "sections": [
+        {
+          "icon": "💶",
+          "heading": "Ce que la CPAM va payer",
+          "lines": [
+            "Le montant par jour est de 32,45 €.",
+            "Le premier paiement est de 486,75 €.",
+            "Il sera versé le 12 février 2026."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Envoyez chaque nouvel avis d'arrêt sous 48 heures.",
+            "La CPAM vous a écrit le 3 février 2026.",
+            "Téléphonez au 01 49 81 22 34 pour toute question."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Envoyer le nouvel avis d'arrêt",
+          "deadline": null,
+          "contact": "01 49 81 22 34",
+          "requiredDocs": [
+            "Le nouvel avis d'arrêt de travail"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Appeler la CPAM",
+          "deadline": null,
+          "contact": "cpam-ij@example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "CPAM",
+          "simpleExplanation": "Caisse primaire d'assurance maladie."
+        },
+        {
+          "term": "Indemnités journalières",
+          "simpleExplanation": "Somme versée chaque jour d'arrêt de travail."
+        },
+        {
+          "term": "Délai de carence",
+          "simpleExplanation": "Jours sans paiement au début de l'arrêt."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-01-26",
+      "2026-01-29",
+      "2026-02-03",
+      "2026-02-12"
+    ],
+    "expectedAmounts": [
+      "3245",
+      "48675"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "dgfip-04",
+    "category": "dgfip",
+    "sender": "Direction générale des finances publiques",
+    "sourceText": "Direction générale des finances publiques\nService des impôts des particuliers de Toulouse\n2 rue des Impôts, 31000 Toulouse\n\nMonsieur Pierre Moreau\nNuméro fiscal : 31-2026-90847\nNIR : 1 74 09 31 908 471 35\nCourriel : pierre.moreau@example.fr\nTéléphone : 05 61 22 45 78\n\nToulouse, le 21 septembre 2026\n\nObjet : avis d'imposition — solde à payer\n\nMonsieur,\n\nVotre avis d'imposition 2026 établit un solde à payer de 1 248,00 € au titre de l'impôt sur le revenu. Un premier acompte de 312,00 € a déjà été encaissé le 15 septembre 2026.\n\nVous devez régler le solde avant le 15 novembre 2026. Passé cette date, une majoration de 10 % sera appliquée. Vous pouvez payer en ligne sur impots.gouv.fr ou par prélèvement mensuel.\n\nPour toute question, contactez le 05 61 22 45 78 ou écrivez à sip-toulouse@example.fr.",
+    "demoDocument": {
+      "title": "Vous devez payer le solde de votre impôt",
+      "sender": "DGFiP de Toulouse",
+      "urgency": "haute",
+      "summary": [
+        "Votre avis d'imposition 2026 indique un solde à payer.",
+        "Le montant est de 1 248,00 €.",
+        "Vous devez payer avant le 15 novembre 2026."
+      ],
+      "sections": [
+        {
+          "icon": "📄",
+          "heading": "Ce que dit votre avis",
+          "lines": [
+            "La DGFiP vous a écrit le 21 septembre 2026.",
+            "Un premier acompte de 312,00 € a été payé le 15 septembre 2026.",
+            "Il reste 1 248,00 € à payer."
+          ]
+        },
+        {
+          "icon": "💳",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Payez avant le 15 novembre 2026.",
+            "Après cette date, une majoration de 10 % s'applique.",
+            "Vous pouvez payer en ligne sur impots.gouv.fr."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Payer le solde de l'impôt",
+          "deadline": "15/11/2026",
+          "contact": "05 61 22 45 78",
+          "requiredDocs": [
+            "Votre avis d'imposition"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Demander un échéancier",
+          "deadline": null,
+          "contact": "sip-toulouse@example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "DGFiP",
+          "simpleExplanation": "Direction générale des finances publiques."
+        },
+        {
+          "term": "Acompte",
+          "simpleExplanation": "Premier paiement partiel de l'impôt."
+        },
+        {
+          "term": "Majoration",
+          "simpleExplanation": "Somme en plus en cas de paiement tardif."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-09-15",
+      "2026-09-21",
+      "2026-11-15"
+    ],
+    "expectedAmounts": [
+      "31200",
+      "124800"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "mutuelle-05",
+    "category": "mutuelle",
+    "sender": "Mutuelle Solidaris Santé",
+    "sourceText": "Mutuelle Solidaris Santé\nService relations adhérents\n18 rue de la République, 69002 Lyon\n\nMadame Nadia Cherif\nNuméro d'adhérent : 69-2026-44128\nNIR : 2 83 04 69 441 286 19\nIBAN : FR76 3000 4008 2800 0123 4567 890\nCourriel : nadia.cherif@example.fr\nTéléphone : 04 72 55 66 77\n\nLyon, le 7 avril 2026\n\nObjet : prise en charge d'une prothèse auditive\n\nMadame,\n\nNous avons étudié votre demande de prise en charge pour une prothèse auditive. Le devis du 19 mars 2026 s'élève à 1 890,00 €. Votre contrat prévoit un remboursement de 1 200,00 €, dans la limite du tarif conventionné.\n\nLe versement sera effectué sur votre compte bancaire sous 15 jours. Il vous restera 690,00 € à votre charge. Vous pouvez contester cette décision devant la commission de recours amiable avant le 7 juin 2026, par courrier recommandé avec accusé de réception (LRAR).\n\nPour toute question, contactez le 04 72 55 66 77 ou écrivez à relations.adherents@example.fr.",
+    "demoDocument": {
+      "title": "Votre prothèse auditive est remboursée",
+      "sender": "Mutuelle Solidaris Santé",
+      "urgency": "moyenne",
+      "summary": [
+        "Votre mutuelle rembourse 1 200,00 € pour votre prothèse auditive.",
+        "Le devis du 19 mars 2026 était de 1 890,00 €.",
+        "Il vous reste 690,00 € à payer."
+      ],
+      "sections": [
+        {
+          "icon": "💶",
+          "heading": "Ce que la mutuelle rembourse",
+          "lines": [
+            "La mutuelle a écrit le 7 avril 2026.",
+            "Elle rembourse 1 200,00 € sur un devis de 1 890,00 €.",
+            "Le versement arrive sur votre compte sous 15 jours."
+          ]
+        },
+        {
+          "icon": "✉️",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Il vous reste 690,00 € à payer.",
+            "Vous pouvez contester avant le 7 juin 2026.",
+            "Envoyez votre lettre en recommandé avec accusé de réception (LRAR)."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Contester la décision",
+          "deadline": "07/06/2026",
+          "contact": "04 72 55 66 77",
+          "requiredDocs": [
+            "Votre courrier de contestation",
+            "La copie du devis"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Demander une explication",
+          "deadline": null,
+          "contact": "relations.adherents@example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "LRAR",
+          "simpleExplanation": "Lettre recommandée avec accusé de réception."
+        },
+        {
+          "term": "Prothèse auditive",
+          "simpleExplanation": "Appareil qui aide à mieux entendre."
+        },
+        {
+          "term": "Commission de recours amiable",
+          "simpleExplanation": "Groupe qui relit les décisions contestées."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-03-19",
+      "2026-04-07",
+      "2026-06-07"
+    ],
+    "expectedAmounts": [
+      "69000",
+      "120000",
+      "189000"
+    ],
+    "expectedPiiCount": 9
+  },
+  {
+    "id": "hopital-06",
+    "category": "hopital",
+    "sender": "Centre hospitalier universitaire de Nantes",
+    "sourceText": "Centre hospitalier universitaire de Nantes\nService de neurologie\n1 place Alexis Ricordeau, 44000 Nantes\n\nMonsieur Luc Perrin\nDossier : 2026-61847\nNIR : 1 76 02 44 618 472 90\nCourriel : luc.perrin@example.fr\nTéléphone : 02 40 08 33 33\n\nNantes, le 11 mai 2026\n\nObjet : convocation à une consultation\n\nMonsieur,\n\nÀ la suite de votre hospitalisation du 28 avril 2026, nous vous convoquons à une consultation de suivi le 26 mai 2026 à 10 h 30, au service de neurologie, bâtiment C, 3e étage.\n\nLors de cette consultation, le médecin vérifiera vos résultats d'analyses et ajustera votre traitement. Apportez votre ordonnance, votre carnet de santé et les examens réalisés le 2 mai 2026.\n\nSi vous ne pouvez pas venir, prévenez le secrétariat au moins 48 heures à l'avance au 02 40 08 33 33. En cas d'absence non justifiée, une somme de 30,00 € pourrait vous être facturée.",
+    "demoDocument": {
+      "title": "Votre consultation de suivi à l'hôpital",
+      "sender": "Hôpital de Nantes",
+      "urgency": "moyenne",
+      "summary": [
+        "Vous avez été hospitalisé le 28 avril 2026.",
+        "Votre consultation de suivi est le 26 mai 2026.",
+        "Apportez votre ordonnance et votre carnet de santé."
+      ],
+      "sections": [
+        {
+          "icon": "📅",
+          "heading": "Le rendez-vous",
+          "lines": [
+            "La consultation a lieu à 10 h 30.",
+            "Le rendez-vous est au bâtiment C, 3e étage.",
+            "Le service est la neurologie.",
+            "L'hôpital vous a écrit le 11 mai 2026."
+          ]
+        },
+        {
+          "icon": "🩺",
+          "heading": "Ce que le médecin va faire",
+          "lines": [
+            "Il vérifiera vos analyses et votre traitement."
+          ]
+        },
+        {
+          "icon": "📎",
+          "heading": "Ce que vous devez apporter",
+          "lines": [
+            "Votre ordonnance.",
+            "Votre carnet de santé.",
+            "Les examens réalisés le 2 mai 2026."
+          ]
+        },
+        {
+          "icon": "☎️",
+          "heading": "Si vous ne pouvez pas venir",
+          "lines": [
+            "Prévenez le secrétariat au moins 48 heures avant.",
+            "Sinon, une somme de 30,00 € peut être facturée."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Venir à la consultation",
+          "deadline": "26/05/2026",
+          "contact": "02 40 08 33 33",
+          "requiredDocs": [
+            "Votre ordonnance",
+            "Votre carnet de santé",
+            "Vos examens"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Prévenir en cas d'absence",
+          "deadline": null,
+          "contact": "02 40 08 33 33",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Neurologie",
+          "simpleExplanation": "Service qui soigne le cerveau et les nerfs."
+        },
+        {
+          "term": "Consultation de suivi",
+          "simpleExplanation": "Rendez-vous pour vérifier la guérison."
+        },
+        {
+          "term": "Ordonnance",
+          "simpleExplanation": "Papier du médecin pour les médicaments."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-04-28",
+      "2026-05-02",
+      "2026-05-11",
+      "2026-05-26"
+    ],
+    "expectedAmounts": [
+      "3000"
+    ],
+    "expectedPiiCount": 7
+  },
+  {
+    "id": "bailleur-07",
+    "category": "bailleur",
+    "sender": "Immobilière du Parc",
+    "sourceText": "Immobilière du Parc\nService gestion locative\n25 avenue Jean Jaurès, 31000 Toulouse\n\nMadame Isabelle Roux\nNuméro de contrat : 31-2025-66204\nNIR : 2 88 12 31 662 041 88\nCourriel : isabelle.roux@example.fr\nTéléphone : 05 34 41 22 18\n\nToulouse, le 16 juin 2026\n\nObjet : révision du loyer annuel\n\nMadame,\n\nConformément à la clause de révision de votre bail, votre loyer mensuel passera de 720,00 € à 738,00 € à compter du 1er juillet 2026. Cette révision représente une augmentation de 18,00 € par mois.\n\nLe nouveau loyer sera dû à partir du 1er juillet 2026. Le dépôt de garantie reste fixé à 1 440,00 €. Vous pouvez contester cette révision dans un délai de 2 mois, soit avant le 16 août 2026, par lettre recommandée.\n\nPour toute question, contactez le 05 34 41 22 18 ou écrivez à gestion@immobiliere-parc.example.fr.",
+    "demoDocument": {
+      "title": "Votre loyer augmente le 1er juillet 2026",
+      "sender": "Immobilière du Parc",
+      "urgency": "moyenne",
+      "summary": [
+        "Votre loyer passera de 720,00 € à 738,00 €.",
+        "Cette hausse de 18,00 € s'applique le 1er juillet 2026.",
+        "Vous pouvez contester avant le 16 août 2026."
+      ],
+      "sections": [
+        {
+          "icon": "🏠",
+          "heading": "Ce qui change",
+          "lines": [
+            "Le bailleur a écrit le 16 juin 2026.",
+            "Le nouveau loyer est dû à partir du 1er juillet 2026.",
+            "Le dépôt de garantie reste à 1 440,00 €."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Payez le nouveau loyer chaque mois.",
+            "Envoyez votre contestation par lettre recommandée."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Payer le nouveau loyer",
+          "deadline": "01/07/2026",
+          "contact": "05 34 41 22 18",
+          "requiredDocs": []
+        },
+        {
+          "id": "action-2",
+          "label": "Contester la révision",
+          "deadline": "16/08/2026",
+          "contact": "gestion@immobiliere-parc.example.fr",
+          "requiredDocs": [
+            "Une lettre recommandée"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Loyer",
+          "simpleExplanation": "Somme payée chaque mois pour le logement."
+        },
+        {
+          "term": "Dépôt de garantie",
+          "simpleExplanation": "Somme gardée par le bailleur en début de location."
+        },
+        {
+          "term": "Clause de révision",
+          "simpleExplanation": "Règle du bail qui permet de changer le loyer."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-06-16",
+      "2026-07-01",
+      "2026-08-16"
+    ],
+    "expectedAmounts": [
+      "1800",
+      "72000",
+      "73800",
+      "144000"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "edf-08",
+    "category": "edf",
+    "sender": "Électricité de France",
+    "sourceText": "Électricité de France — Direction clients particuliers\nService facturation\n6 rue du Général de Gaulle, 92130 Issy-les-Moulineaux\n\nMonsieur David Fontaine\nNuméro client : 92-2026-30571\nNIR : 1 80 05 92 305 712 64\nCourriel : david.fontaine@example.fr\nTéléphone : 01 41 22 33 44\n\nIssy-les-Moulineaux, le 8 octobre 2026\n\nObjet : facture impayée — mise en demeure\n\nMonsieur,\n\nVotre facture du 12 septembre 2026, d'un montant de 214,80 €, reste impayée à ce jour. Malgré notre relance du 30 septembre 2026, aucun règlement n'a été reçu.\n\nNous vous demandons de régler la somme de 214,80 € avant le 5 novembre 2026. Passé ce délai, des frais de retard de 15,00 € seront ajoutés et la fourniture d'électricité pourra être interrompue.\n\nPour toute question, contactez le 01 41 22 33 44 ou écrivez à clients@edf.example.fr.",
+    "demoDocument": {
+      "title": "Votre facture d'électricité est impayée",
+      "sender": "EDF",
+      "urgency": "haute",
+      "summary": [
+        "Votre facture du 12 septembre 2026 est impayée.",
+        "Vous devez payer 214,80 € avant le 5 novembre 2026.",
+        "Sinon, des frais de 15,00 € seront ajoutés."
+      ],
+      "sections": [
+        {
+          "icon": "⚡",
+          "heading": "Ce qui s'est passé",
+          "lines": [
+            "La facture s'élève à 214,80 €.",
+            "Un rappel a été envoyé le 30 septembre 2026.",
+            "EDF vous a écrit le 8 octobre 2026."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Payez avant le 5 novembre 2026.",
+            "Après cette date, l'électricité peut être coupée."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Payer la facture",
+          "deadline": "05/11/2026",
+          "contact": "01 41 22 33 44",
+          "requiredDocs": [
+            "Votre facture"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Demander un délai",
+          "deadline": null,
+          "contact": "clients@edf.example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "EDF",
+          "simpleExplanation": "Fournisseur public d'électricité."
+        },
+        {
+          "term": "Mise en demeure",
+          "simpleExplanation": "Dernier courrier avant une coupure."
+        },
+        {
+          "term": "Frais de retard",
+          "simpleExplanation": "Somme en plus quand on paie trop tard."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-09-12",
+      "2026-09-30",
+      "2026-10-08",
+      "2026-11-05"
+    ],
+    "expectedAmounts": [
+      "1500",
+      "21480"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "france-travail-09",
+    "category": "france-travail",
+    "sender": "France Travail",
+    "sourceText": "France Travail — Agence de Lille\nService indemnisation\n14 boulevard de la Liberté, 59000 Lille\n\nMadame Leïla Haddad\nIdentifiant : 59-2026-72048\nNIR : 2 92 08 59 720 481 26\nCourriel : leila.haddad@example.fr\nTéléphone : 03 20 55 66 77\n\nLille, le 2 décembre 2026\n\nObjet : ouverture des droits à l'allocation chômage\n\nMadame,\n\nNous avons enregistré votre inscription du 24 novembre 2026. Vos droits à l'allocation d'aide au retour à l'emploi (ARE) sont ouverts à compter du 1er décembre 2026.\n\nVotre allocation journalière est de 41,30 €. Le premier versement de 578,20 € sera effectué le 15 décembre 2026, après déduction d'un différé de 7 jours. Vous devez actualiser votre situation chaque mois avant le 28.\n\nPour toute question, contactez le 03 20 55 66 77 ou écrivez à lille@france-travail.example.fr.",
+    "demoDocument": {
+      "title": "Vos droits au chômage sont ouverts",
+      "sender": "France Travail",
+      "urgency": "moyenne",
+      "summary": [
+        "France Travail a reçu votre inscription le 24 novembre 2026.",
+        "Vos droits à l'allocation chômage commencent le 1er décembre 2026.",
+        "Le premier versement de 578,20 € arrive le 15 décembre 2026."
+      ],
+      "sections": [
+        {
+          "icon": "💶",
+          "heading": "Ce que vous allez recevoir",
+          "lines": [
+            "Votre allocation est de 41,30 € par jour.",
+            "Le premier versement est de 578,20 €.",
+            "Il sera versé le 15 décembre 2026."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Actualisez votre situation chaque mois avant le 28.",
+            "France Travail vous a écrit le 2 décembre 2026.",
+            "Un différé de 7 jours s'applique au premier paiement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Actualiser votre situation",
+          "deadline": null,
+          "contact": "03 20 55 66 77",
+          "requiredDocs": []
+        },
+        {
+          "id": "action-2",
+          "label": "Contacter votre agence",
+          "deadline": null,
+          "contact": "lille@france-travail.example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "ARE",
+          "simpleExplanation": "Allocation d'aide au retour à l'emploi."
+        },
+        {
+          "term": "Actualisation",
+          "simpleExplanation": "Mise à jour mensuelle de votre situation."
+        },
+        {
+          "term": "Différé",
+          "simpleExplanation": "Jours d'attente avant le premier paiement."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-11-24",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-15"
+    ],
+    "expectedAmounts": [
+      "4130",
+      "57820"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "assurance-auto-10",
+    "category": "assurance-auto",
+    "sender": "Assurance Mutuelle des Automobilistes",
+    "sourceText": "Assurance Mutuelle des Automobilistes\nService sinistres\n42 avenue de la Marne, 56000 Vannes\n\nMonsieur Antoine Girard\nNuméro de contrat : 56-2025-91372\nNIR : 1 82 11 56 913 724 07\nCourriel : antoine.girard@example.fr\nTéléphone : 02 97 44 55 66\n\nVannes, le 27 juillet 2026\n\nObjet : indemnisation après accident\n\nMonsieur,\n\nNous avons reçu votre déclaration de sinistre du 18 juillet 2026. Après expertise, votre véhicule est déclaré économiquement irréparable. Nous vous proposons une indemnisation de 4 850,00 €, franchise de 350,00 € déduite.\n\nPour accepter cette offre, renvoyez le formulaire signé avant le 27 août 2026. Le versement interviendra ensuite sous 10 jours ouvrés. Si vous refusez, vous pouvez demander une contre-expertise avant le 10 septembre 2026.\n\nPour toute question, contactez le 02 97 44 55 66 ou écrivez à sinistres@assurance-auto.example.fr.",
+    "demoDocument": {
+      "title": "Votre voiture est indemnisée après l'accident",
+      "sender": "Assurance Mutuelle des Automobilistes",
+      "urgency": "haute",
+      "summary": [
+        "Votre assurance propose 4 850,00 € pour votre voiture.",
+        "La franchise de 350,00 € est déjà déduite.",
+        "Répondez avant le 27 août 2026."
+      ],
+      "sections": [
+        {
+          "icon": "🚗",
+          "heading": "Ce qui s'est passé",
+          "lines": [
+            "Vous avez déclaré l'accident le 18 juillet 2026.",
+            "Votre voiture est déclarée économiquement irréparable.",
+            "L'assurance vous a écrit le 27 juillet 2026."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Renvoyez le formulaire signé avant le 27 août 2026.",
+            "Le paiement arrivera sous 10 jours ouvrés.",
+            "Vous pouvez demander une contre-expertise avant le 10 septembre 2026."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Accepter l'indemnisation",
+          "deadline": "27/08/2026",
+          "contact": "02 97 44 55 66",
+          "requiredDocs": [
+            "Le formulaire signé"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Demander une contre-expertise",
+          "deadline": "10/09/2026",
+          "contact": "sinistres@assurance-auto.example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Franchise",
+          "simpleExplanation": "Somme déduite de l'indemnisation."
+        },
+        {
+          "term": "Sinistre",
+          "simpleExplanation": "Accident déclaré à l'assurance."
+        },
+        {
+          "term": "Contre-expertise",
+          "simpleExplanation": "Deuxième avis sur l'état de la voiture."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-07-18",
+      "2026-07-27",
+      "2026-08-27",
+      "2026-09-10"
+    ],
+    "expectedAmounts": [
+      "35000",
+      "485000"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "mairie-11",
+    "category": "mairie",
+    "sender": "Mairie de Saint-Malo",
+    "sourceText": "Mairie de Saint-Malo\nService état civil\n2 place de la Mairie, 35400 Saint-Malo\n\nMadame Camille Leclerc\nNuméro de dossier : 35-2026-58206\nNIR : 2 86 03 35 582 064 51\nCourriel : camille.leclerc@example.fr\nTéléphone : 02 99 40 71 71\n\nSaint-Malo, le 5 mai 2026\n\nObjet : renouvellement de la carte d'identité\n\nMadame,\n\nVotre demande de renouvellement de carte nationale d'identité a été enregistrée le 22 avril 2026. Le dossier est complet. Vous êtes convoquée le 19 mai 2026 à 9 h 15, en mairie, bureau 12.\n\nLe timbre fiscal de 25,00 € doit être acheté avant le rendez-vous. Apportez l'ancienne carte, une photo récente et un justificatif de domicile de moins de 3 mois. Si vous ne venez pas, vous devrez reprendre un rendez-vous.\n\nPour toute question, contactez le 02 99 40 71 71 ou écrivez à etat-civil@ville-saint-malo.example.fr.",
+    "demoDocument": {
+      "title": "Votre rendez-vous pour la carte d'identité",
+      "sender": "Mairie de Saint-Malo",
+      "urgency": "moyenne",
+      "summary": [
+        "Votre demande a été enregistrée le 22 avril 2026.",
+        "Vous avez rendez-vous le 19 mai 2026 à 9 h 15.",
+        "Achetez le timbre fiscal de 25,00 € avant le rendez-vous."
+      ],
+      "sections": [
+        {
+          "icon": "📅",
+          "heading": "Le rendez-vous",
+          "lines": [
+            "Le rendez-vous est en mairie, bureau 12.",
+            "Il a lieu le 19 mai 2026 à 9 h 15."
+          ]
+        },
+        {
+          "icon": "📎",
+          "heading": "Ce que vous devez apporter",
+          "lines": [
+            "Votre ancienne carte d'identité.",
+            "Une photo récente.",
+            "Un justificatif de domicile de moins de 3 mois.",
+            "Le timbre fiscal de 25,00 €."
+          ]
+        },
+        {
+          "icon": "✉️",
+          "heading": "Le courrier",
+          "lines": [
+            "La mairie vous a écrit le 5 mai 2026."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Venir au rendez-vous",
+          "deadline": "19/05/2026",
+          "contact": "02 99 40 71 71",
+          "requiredDocs": [
+            "Votre ancienne carte",
+            "Une photo récente",
+            "Un justificatif de domicile",
+            "Le timbre fiscal"
+          ]
+        },
+        {
+          "id": "action-2",
+          "label": "Reprendre un rendez-vous",
+          "deadline": null,
+          "contact": "etat-civil@ville-saint-malo.example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Timbre fiscal",
+          "simpleExplanation": "Somme à payer pour fabriquer la carte."
+        },
+        {
+          "term": "Justificatif de domicile",
+          "simpleExplanation": "Papier qui prouve où vous habitez."
+        },
+        {
+          "term": "État civil",
+          "simpleExplanation": "Service de la mairie pour les papiers d'identité."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-04-22",
+      "2026-05-05",
+      "2026-05-19"
+    ],
+    "expectedAmounts": [
+      "2500"
+    ],
+    "expectedPiiCount": 8
+  },
+  {
+    "id": "banque-12",
+    "category": "banque",
+    "sender": "Banque Populaire du Sud",
+    "sourceText": "Banque Populaire du Sud\nAgence de Montpellier\n30 rue du Faubourg de la Saunerie, 34000 Montpellier\n\nMonsieur Julien Lambert\nNuméro client : 34-2026-12859\nNIR : 1 89 07 34 128 593 40\nIBAN : FR76 2000 3000 0400 5678 9012 345\nCourriel : julien.lambert@example.fr\nTéléphone : 04 67 12 34 56\n\nMontpellier, le 30 novembre 2026\n\nObjet : découvert non autorisé\n\nMonsieur,\n\nVotre compte présente un découvert non autorisé de 287,45 € depuis le 25 novembre 2026. Des frais de 12,00 € ont été appliqués le 28 novembre 2026.\n\nNous vous demandons de régulariser votre compte avant le 15 décembre 2026. À défaut, des intérêts de retard de 9,00 € seront ajoutés chaque mois. Votre carte bancaire restera bloquée jusqu'à la régularisation.\n\nPour toute question, contactez le 04 67 12 34 56 ou écrivez à agence.montpellier@banque-populaire.example.fr.",
+    "demoDocument": {
+      "title": "Votre compte bancaire est à découvert",
+      "sender": "Banque Populaire du Sud",
+      "urgency": "haute",
+      "summary": [
+        "Votre compte est à découvert de 287,45 €.",
+        "Des frais de 12,00 € ont été ajoutés.",
+        "Vous devez régulariser avant le 15 décembre 2026."
+      ],
+      "sections": [
+        {
+          "icon": "🏦",
+          "heading": "Ce qui s'est passé",
+          "lines": [
+            "Le découvert date du 25 novembre 2026.",
+            "Des frais de 12,00 € ont été appliqués le 28 novembre 2026.",
+            "La banque a écrit le 30 novembre 2026."
+          ]
+        },
+        {
+          "icon": "📋",
+          "heading": "Ce que vous devez faire",
+          "lines": [
+            "Régularisez votre compte avant le 15 décembre 2026.",
+            "Après cette date, 9,00 € d'intérêts s'ajoutent chaque mois.",
+            "Votre carte bancaire reste bloquée jusqu'au paiement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-1",
+          "label": "Régulariser votre compte",
+          "deadline": "15/12/2026",
+          "contact": "04 67 12 34 56",
+          "requiredDocs": []
+        },
+        {
+          "id": "action-2",
+          "label": "Contacter votre agence",
+          "deadline": null,
+          "contact": "agence.montpellier@banque-populaire.example.fr",
+          "requiredDocs": []
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Découvert",
+          "simpleExplanation": "Quand le compte passe sous zéro euro."
+        },
+        {
+          "term": "Intérêts de retard",
+          "simpleExplanation": "Somme en plus quand le compte reste négatif."
+        },
+        {
+          "term": "Régulariser",
+          "simpleExplanation": "Remettre assez d'argent sur le compte."
+        }
+      ],
+      "disclaimer": "Traduction d'aide à la compréhension — conservez le courrier original."
+    },
+    "expectedDates": [
+      "2026-11-25",
+      "2026-11-28",
+      "2026-11-30",
+      "2026-12-15"
+    ],
+    "expectedAmounts": [
+      "900",
+      "1200",
+      "28745"
+    ],
+    "expectedPiiCount": 9
+  }
+]

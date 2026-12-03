@@ -1,0 +1,19 @@
+{
+  "name": "@falc/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx tsx src/server.ts",
+    "test": "npx tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@falc/core": "*",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0"
+  }
+}

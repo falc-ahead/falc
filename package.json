@@ -1,0 +1,27 @@
+{
+  "name": "falc-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "eval"
+  ],
+  "scripts": {
+    "test:core": "npx tsx --test packages/core/test/*.test.ts",
+    "test:api": "npx tsx --test apps/api/test/*.test.ts",
+    "test:mobile": "npx tsx --test apps/mobile/test/*.test.ts",
+    "test:eval": "npx tsx --test eval/test/*.test.ts",
+    "test": "npm run test:core && npm run test:api && npm run test:mobile && npm run test:eval",
+    "typecheck": "npx tsc -p packages/core/tsconfig.json --noEmit && npx tsc -p apps/api/tsconfig.json --noEmit && npx tsc -p apps/mobile/tsconfig.json --noEmit && npx tsc -p eval/tsconfig.json --noEmit",
+    "dev:api": "npm --workspace apps/api run dev",
+    "dev:mobile": "npm --workspace apps/mobile run start",
+    "dev:web": "npm --workspace apps/mobile run web",
+    "eval": "npx tsx eval/run-eval.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  }
+}

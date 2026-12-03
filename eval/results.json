@@ -1,0 +1,325 @@
+{
+  "mode": "demo",
+  "model": "demo-falc-fr",
+  "count": 12,
+  "avgInitialScore": 100,
+  "avgFinalScore": 100,
+  "refinementRatePct": 0,
+  "avgRefinementGain": 0,
+  "dateRecallPct": 100,
+  "amountRecallPct": 100,
+  "piiBlockRate": 100,
+  "totalPiiMasked": 97,
+  "avgLatencyMs": 6.75,
+  "avgCostEur": 0,
+  "items": [
+    {
+      "id": "caf-01",
+      "category": "caf",
+      "sender": "Caisse d'allocations familiales de la Gironde",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-02-01",
+        "2026-03-09",
+        "2026-03-31",
+        "2026-04-30"
+      ],
+      "expectedAmounts": [
+        "4000",
+        "84500"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 72,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "mdph-02",
+      "category": "mdph",
+      "sender": "Maison départementale des personnes handicapées du Finistère",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2025-12-18",
+        "2026-01-14",
+        "2026-04-14"
+      ],
+      "expectedAmounts": [
+        "7500"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 2,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "cpam-03",
+      "category": "cpam",
+      "sender": "Caisse primaire d'assurance maladie du Val-de-Marne",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-01-26",
+        "2026-01-29",
+        "2026-02-03",
+        "2026-02-12"
+      ],
+      "expectedAmounts": [
+        "3245",
+        "48675"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 0,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "dgfip-04",
+      "category": "dgfip",
+      "sender": "Direction générale des finances publiques",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-09-15",
+        "2026-09-21",
+        "2026-11-15"
+      ],
+      "expectedAmounts": [
+        "31200",
+        "124800"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 1,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "mutuelle-05",
+      "category": "mutuelle",
+      "sender": "Mutuelle Solidaris Santé",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-03-19",
+        "2026-04-07",
+        "2026-06-07"
+      ],
+      "expectedAmounts": [
+        "69000",
+        "120000",
+        "189000"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 9,
+      "piiLeakCount": 0,
+      "latencyMs": 1,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "hopital-06",
+      "category": "hopital",
+      "sender": "Centre hospitalier universitaire de Nantes",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-04-28",
+        "2026-05-02",
+        "2026-05-11",
+        "2026-05-26"
+      ],
+      "expectedAmounts": [
+        "3000"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 7,
+      "piiLeakCount": 0,
+      "latencyMs": 2,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "bailleur-07",
+      "category": "bailleur",
+      "sender": "Immobilière du Parc",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-06-16",
+        "2026-07-01",
+        "2026-08-16"
+      ],
+      "expectedAmounts": [
+        "1800",
+        "72000",
+        "73800",
+        "144000"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 0,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "edf-08",
+      "category": "edf",
+      "sender": "Électricité de France",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-09-12",
+        "2026-09-30",
+        "2026-10-08",
+        "2026-11-05"
+      ],
+      "expectedAmounts": [
+        "1500",
+        "21480"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 1,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "france-travail-09",
+      "category": "france-travail",
+      "sender": "France Travail",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-11-24",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-15"
+      ],
+      "expectedAmounts": [
+        "4130",
+        "57820"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 1,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "assurance-auto-10",
+      "category": "assurance-auto",
+      "sender": "Assurance Mutuelle des Automobilistes",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-07-18",
+        "2026-07-27",
+        "2026-08-27",
+        "2026-09-10"
+      ],
+      "expectedAmounts": [
+        "35000",
+        "485000"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 0,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "mairie-11",
+      "category": "mairie",
+      "sender": "Mairie de Saint-Malo",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-04-22",
+        "2026-05-05",
+        "2026-05-19"
+      ],
+      "expectedAmounts": [
+        "2500"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 8,
+      "piiLeakCount": 0,
+      "latencyMs": 0,
+      "estimatedCostEur": 0
+    },
+    {
+      "id": "banque-12",
+      "category": "banque",
+      "sender": "Banque Populaire du Sud",
+      "initialScore": 100,
+      "finalScore": 100,
+      "refined": false,
+      "expectedDates": [
+        "2026-11-25",
+        "2026-11-28",
+        "2026-11-30",
+        "2026-12-15"
+      ],
+      "expectedAmounts": [
+        "900",
+        "1200",
+        "28745"
+      ],
+      "missingDates": [],
+      "missingAmounts": [],
+      "dateRecallPct": 100,
+      "amountRecallPct": 100,
+      "piiMaskedCount": 9,
+      "piiLeakCount": 0,
+      "latencyMs": 1,
+      "estimatedCostEur": 0
+    }
+  ]
+}
