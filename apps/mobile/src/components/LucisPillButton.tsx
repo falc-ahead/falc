@@ -218,7 +218,7 @@ export function LucisPillButton({
       haptic={haptic ?? "selection"}
       disabled={resolvedDisabled}
       onPress={onPress}
-      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityLabel={resolvedAccessibilityLabel}
       accessibilityHint={accessibilityHint}
       accessibilityState={resolvedAccessibilityState}
       style={[
@@ -262,6 +262,7 @@ export function LucisPillButton({
             letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0,
             lineHeight: lineHeightFor(labelFontSize, tokens),
             textAlign: "center",
+            flexShrink: 1,
           }}
         >
           {label}
@@ -276,6 +277,7 @@ export function LucisPillButton({
               lineHeight: lineHeightFor(subtitleFontSize, tokens),
               textAlign: "center",
               textTransform: "uppercase",
+              flexShrink: 1,
             }}
           >
             {subtitle}
@@ -314,5 +316,7 @@ const styles = StyleSheet.create({
   },
   secondaryTextBlock: {
     alignItems: "center",
+    flexShrink: 1,
+    minWidth: 0,
   },
 });

@@ -374,7 +374,12 @@ export function HomeScreen({
   const [pastedText, setPastedText] = useState("");
 
   const isLive = apiOnline === true && apiMode === "live";
-  const secondaryBasis = prefs.textScale === "xlarge" ? 240 : 150;
+  const secondaryBasis: number | "100%" =
+    prefs.textScale === "xlarge" || width < 480 ? "100%" : 190;
+  const webSwitchProps =
+    Platform.OS === "web"
+      ? ({ activeThumbColor: tokens.primaryText } as Record<string, unknown>)
+      : undefined;
   const contentMaxWidth = isDesktop ? DESKTOP_MAX_WIDTH : MOBILE_MAX_WIDTH;
   const previewSample = SAMPLE_LETTERS[0];
   const previewInk = tokens.auraEnabled ? "#151918" : tokens.text;
@@ -1216,6 +1221,7 @@ export function HomeScreen({
           </View>
 
           <Switch
+            {...webSwitchProps}
             accessibilityRole="switch"
             accessibilityLabel="Protection des données personnelles"
             accessibilityState={{ checked: piiProtection, disabled: busy }}

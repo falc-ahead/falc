@@ -555,14 +555,14 @@ const styles = StyleSheet.create({
   header: {
     flex: 1,
     alignItems: "center",
-    paddingTop: 4,
+    paddingTop: 8,
     paddingBottom: 12,
   },
   grabber: {
     width: 44,
     height: 5,
     borderRadius: 999,
-    marginBottom: 14,
+    marginBottom: 18,
   },
   title: {
     textAlign: "center",
