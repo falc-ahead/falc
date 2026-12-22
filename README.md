@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img alt="Mistral AI" src="https://img.shields.io/badge/AI-Mistral-143FAE?style=flat-square&logo=mistralai&logoColor=white&labelColor=111318">
-  <img alt="Zéro stockage" src="https://img.shields.io/badge/privacy-z%C3%A9ro%20stockage-166534?style=flat-square&labelColor=111318">
-  <img alt="Expo" src="https://img.shields.io/badge/app-iOS%20%C2%B7%20Android%20%C2%B7%20Web-143FAE?style=flat-square&logo=expo&logoColor=white&labelColor=111318">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-180%20passing-166534?style=flat-square&labelColor=111318">
+  <img alt="Mistral AI" src="https://img.shields.io/badge/AI-Mistral-151918?style=flat-square&logo=mistralai&logoColor=white&labelColor=272D2B">
+  <img alt="Zéro stockage" src="https://img.shields.io/badge/privacy-z%C3%A9ro%20stockage-15522F?style=flat-square&labelColor=272D2B">
+  <img alt="Expo" src="https://img.shields.io/badge/app-iOS%20%C2%B7%20Android%20%C2%B7%20Web-151918?style=flat-square&logo=expo&logoColor=white&labelColor=272D2B">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-180%20passing-15522F?style=flat-square&labelColor=272D2B">
 </p>
 
 ---
