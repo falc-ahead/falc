@@ -231,6 +231,7 @@ function CompletionBanner({ tokens }: CompletionBannerProps): JSX.Element {
           styles.doneText,
           {
             color: tokens.successText,
+            fontFamily: tokens.fonts.bodySemiBold,
             fontSize: tokens.smallFontSize,
             letterSpacing: tokens.letterSpacing,
             lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
@@ -267,9 +268,13 @@ function MetaLine({ icon, text, color, tokens }: MetaLineProps): JSX.Element {
           color,
           flex: 1,
           flexShrink: 1,
-          fontSize: tokens.smallFontSize,
-          letterSpacing: tokens.letterSpacing,
-          lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+          fontFamily: tokens.fonts.mono,
+          fontSize: Math.max(12, tokens.smallFontSize - 1),
+          letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.2,
+          lineHeight: lineHeightFor(
+            Math.max(12, tokens.smallFontSize - 1),
+            tokens,
+          ),
         }}
       >
         {text}
@@ -402,6 +407,7 @@ export function ActionChecklist({
             styles.emptyText,
             {
               color: tokens.text,
+              fontFamily: tokens.fonts.bodySemiBold,
               fontSize: tokens.baseFontSize,
               letterSpacing: tokens.letterSpacing,
               lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
@@ -427,7 +433,7 @@ export function ActionChecklist({
           styles.progressCard,
           getCardShadow(tokens),
           {
-            backgroundColor: tokens.surface,
+            backgroundColor: tokens.surfaceSand,
             borderColor: tokens.border,
             borderWidth: tokens.borderWidth,
           },
@@ -439,6 +445,7 @@ export function ActionChecklist({
               styles.counter,
               {
                 color: tokens.text,
+                fontFamily: tokens.fonts.bodySemiBold,
                 fontSize: tokens.baseFontSize,
                 fontVariant: ["tabular-nums"],
                 letterSpacing: tokens.letterSpacing,
@@ -477,8 +484,8 @@ export function ActionChecklist({
               <Text
                 style={{
                   color: tokens.text,
+                  fontFamily: tokens.fonts.bodySemiBold,
                   fontSize: tokens.smallFontSize,
-                  fontWeight: "700",
                   letterSpacing: tokens.letterSpacing,
                   lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
                 }}
@@ -536,6 +543,7 @@ export function ActionChecklist({
                   styles.label,
                   {
                     color: checked ? tokens.successText : tokens.text,
+                    fontFamily: tokens.fonts.bodySemiBold,
                     fontSize: tokens.baseFontSize,
                     letterSpacing: tokens.letterSpacing,
                     lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
@@ -594,7 +602,6 @@ const styles = StyleSheet.create({
   emptyText: {
     flex: 1,
     flexShrink: 1,
-    fontWeight: "700",
     textAlign: "left",
   },
   progressCard: {
@@ -611,12 +618,11 @@ const styles = StyleSheet.create({
   },
   counter: {
     flexShrink: 1,
-    fontWeight: "800",
     textAlign: "left",
   },
   resetButton: {
     minHeight: MIN_TOUCH_TARGET,
-    borderRadius: 12,
+    borderRadius: 999,
     justifyContent: "center",
   },
   resetContent: {
@@ -627,7 +633,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   track: {
-    height: 10,
+    height: 8,
     borderRadius: 999,
     borderWidth: 1,
     overflow: "hidden",
@@ -651,12 +657,11 @@ const styles = StyleSheet.create({
   doneText: {
     flex: 1,
     flexShrink: 1,
-    fontWeight: "700",
     textAlign: "left",
   },
   row: {
     minHeight: CHECKBOX_TOUCH_TARGET,
-    borderRadius: 16,
+    borderRadius: 18,
     justifyContent: "center",
   },
   rowContent: {
@@ -668,7 +673,7 @@ const styles = StyleSheet.create({
   checkbox: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
@@ -679,7 +684,6 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   label: {
-    fontWeight: "800",
     textAlign: "left",
   },
   metaRow: {

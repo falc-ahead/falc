@@ -31,6 +31,8 @@ export function TranslationLoader({
 }: TranslationLoaderProps): JSX.Element {
   const tokens = getThemeTokens(prefs);
   const titleSize = tokens.baseFontSize + 2;
+  const eyebrowSize = Math.max(12, tokens.smallFontSize - 2);
+  const badgeFontSize = Math.max(12, tokens.smallFontSize - 2);
   const stepSummary =
     steps.length > 0
       ? ` Étape ${Math.min(stepIndex + 1, steps.length)} sur ${steps.length}.`
@@ -56,11 +58,25 @@ export function TranslationLoader({
         <View style={styles.headerText}>
           <Text
             style={{
+              color: tokens.muted,
+              fontFamily: tokens.fonts.mono,
+              fontSize: eyebrowSize,
+              letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 1.1,
+              lineHeight: lineHeightFor(eyebrowSize, tokens),
+              textAlign: "left",
+              textTransform: "uppercase",
+            }}
+          >
+            TRAITEMENT EN COURS
+          </Text>
+          <Text
+            style={{
               color: tokens.text,
+              fontFamily: tokens.fonts.display,
               fontSize: titleSize,
-              fontWeight: "800",
               letterSpacing: headingTracking(titleSize, tokens),
               lineHeight: headingLineHeightFor(titleSize, tokens),
+              textAlign: "left",
             }}
           >
             Traduction en cours…
@@ -69,6 +85,7 @@ export function TranslationLoader({
             <Text
               style={{
                 color: tokens.muted,
+                fontFamily: tokens.fonts.body,
                 fontSize: tokens.smallFontSize,
                 letterSpacing: tokens.letterSpacing,
                 lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
@@ -89,36 +106,62 @@ export function TranslationLoader({
             : active
               ? "En cours"
               : "À venir";
+          const stepNumber = String(index + 1).padStart(2, "0");
 
           return (
             <View
               key={`${index}-${step}`}
-              style={styles.stepRow}
+              style={[
+                styles.stepRow,
+                {
+                  backgroundColor: active
+                    ? tokens.surfaceSand
+                    : "transparent",
+                  borderColor: active ? tokens.border : "transparent",
+                  borderWidth: tokens.borderWidth,
+                },
+              ]}
               accessible
               accessibilityRole="text"
               accessibilityLabel={`${statusLabel} : ${step}`}
             >
-              <Ionicons
-                name={
-                  done
-                    ? "checkmark-circle"
-                    : active
-                      ? "radio-button-on"
-                      : "ellipse-outline"
-                }
-                size={18}
-                color={
-                  done
-                    ? tokens.successText
-                    : active
-                      ? tokens.primary
-                      : tokens.muted
-                }
-                style={styles.stepIcon}
-                accessible={false}
-                accessibilityElementsHidden
-                importantForAccessibility="no"
-              />
+              <View
+                style={[
+                  styles.stepBadge,
+                  {
+                    backgroundColor: done
+                      ? tokens.successBg
+                      : active
+                        ? tokens.primary
+                        : tokens.surfaceSand,
+                    borderColor: done
+                      ? tokens.successText
+                      : active
+                        ? tokens.primary
+                        : tokens.controlBorder,
+                    borderWidth: tokens.borderWidth,
+                  },
+                ]}
+              >
+                <Text
+                  style={{
+                    color: done
+                      ? tokens.successText
+                      : active
+                        ? tokens.primaryText
+                        : tokens.muted,
+                    fontFamily: tokens.fonts.monoMedium,
+                    fontSize: badgeFontSize,
+                    fontVariant: ["tabular-nums"],
+                    letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.4,
+                    lineHeight: lineHeightFor(badgeFontSize, tokens),
+                    textAlign: "center",
+                  }}
+                >
+                  {stepNumber}
+                </Text>
+              </View>
+
               <Text
                 style={{
                   color: done
@@ -128,14 +171,28 @@ export function TranslationLoader({
                       : tokens.muted,
                   flex: 1,
                   flexShrink: 1,
+                  fontFamily: active
+                    ? tokens.fonts.bodySemiBold
+                    : tokens.fonts.body,
                   fontSize: tokens.smallFontSize,
-                  fontWeight: active ? "800" : "600",
                   letterSpacing: tokens.letterSpacing,
                   lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                  textAlign: "left",
                 }}
               >
                 {step}
               </Text>
+
+              {done ? (
+                <Ionicons
+                  name="checkmark-circle"
+                  size={18}
+                  color={tokens.successText}
+                  accessible={false}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no"
+                />
+              ) : null}
             </View>
           );
         })}
@@ -165,10 +222,18 @@ const styles = StyleSheet.create({
   },
   stepRow: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 8,
+    alignItems: "center",
+    gap: 10,
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
-  stepIcon: {
-    marginTop: 2,
+  stepBadge: {
+    minWidth: 32,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 999,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

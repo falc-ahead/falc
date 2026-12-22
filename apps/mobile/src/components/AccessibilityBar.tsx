@@ -6,7 +6,9 @@ import {
   DEFAULT_ACCESSIBILITY_PREFS,
   MIN_TOUCH_TARGET,
   getCardShadow,
+  getPillShadow,
   getThemeTokens,
+  headingLineHeightFor,
   headingTracking,
   lineHeightFor,
   type AccessibilityPrefs,
@@ -142,6 +144,7 @@ function SettingGroup({
           styles.groupLabel,
           {
             color: tokens.text,
+            fontFamily: tokens.fonts.bodySemiBold,
             fontSize: tokens.smallFontSize,
             letterSpacing: tokens.letterSpacing,
             lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
@@ -183,7 +186,7 @@ function ToggleCard({
       style={[
         styles.toggleCard,
         {
-          backgroundColor: checked ? tokens.primarySoft : tokens.bg,
+          backgroundColor: checked ? tokens.primarySoft : tokens.surfaceSand,
           borderColor: checked ? tokens.primary : tokens.controlBorder,
           borderWidth: tokens.borderWidth,
         },
@@ -200,8 +203,8 @@ function ToggleCard({
         <Text
           style={{
             color: tokens.text,
+            fontFamily: tokens.fonts.bodySemiBold,
             fontSize: tokens.baseFontSize - 1,
-            fontWeight: "800",
             letterSpacing: tokens.letterSpacing,
             lineHeight: lineHeightFor(tokens.baseFontSize - 1, tokens),
           }}
@@ -211,9 +214,13 @@ function ToggleCard({
         <Text
           style={{
             color: tokens.muted,
-            fontSize: tokens.smallFontSize - 1,
+            fontFamily: tokens.fonts.body,
+            fontSize: Math.max(12, tokens.smallFontSize - 1),
             letterSpacing: tokens.letterSpacing,
-            lineHeight: lineHeightFor(tokens.smallFontSize - 1, tokens),
+            lineHeight: lineHeightFor(
+              Math.max(12, tokens.smallFontSize - 1),
+              tokens,
+            ),
           }}
         >
           {description}
@@ -259,8 +266,8 @@ function ResetButton({ tokens, onPress }: ResetButtonProps): JSX.Element {
       <Text
         style={{
           color: tokens.text,
+          fontFamily: tokens.fonts.bodySemiBold,
           fontSize: tokens.smallFontSize,
-          fontWeight: "700",
           letterSpacing: tokens.letterSpacing,
           lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
         }}
@@ -295,7 +302,7 @@ export function AccessibilityTrigger({
       onPress={onPress}
       style={[
         styles.trigger,
-        getCardShadow(tokens),
+        getPillShadow(tokens),
         {
           backgroundColor: tokens.surface,
           borderColor: tokens.controlBorder,
@@ -308,8 +315,8 @@ export function AccessibilityTrigger({
       <Text
         style={{
           color: tokens.text,
+          fontFamily: tokens.fonts.bodyBold,
           fontSize: tokens.baseFontSize,
-          fontWeight: "800",
           letterSpacing: 0,
           lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
         }}
@@ -331,9 +338,9 @@ export function AccessibilityTrigger({
             style={{
               color: tokens.primary,
               flexShrink: 1,
+              fontFamily: tokens.fonts.mono,
               fontSize: Math.max(12, tokens.smallFontSize - 2),
-              fontWeight: "700",
-              letterSpacing: tokens.letterSpacing,
+              letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.2,
               lineHeight: lineHeightFor(
                 Math.max(12, tokens.smallFontSize - 2),
                 tokens,
@@ -389,9 +396,10 @@ export function AccessibilityBar({
             styles.heading,
             {
               color: tokens.text,
+              fontFamily: tokens.fonts.display,
               fontSize: headerSize,
               letterSpacing: headingTracking(headerSize, tokens),
-              lineHeight: lineHeightFor(headerSize, tokens),
+              lineHeight: headingLineHeightFor(headerSize, tokens),
             },
           ]}
         >
@@ -424,7 +432,7 @@ export function AccessibilityBar({
                 style={[
                   styles.scaleCard,
                   {
-                    backgroundColor: selected ? tokens.primary : tokens.bg,
+                    backgroundColor: selected ? tokens.primary : tokens.surfaceSand,
                     borderColor: selected ? tokens.primary : tokens.controlBorder,
                     borderWidth: tokens.borderWidth,
                   },
@@ -434,8 +442,8 @@ export function AccessibilityBar({
                 <Text
                   style={{
                     color: selected ? tokens.primaryText : tokens.text,
+                    fontFamily: tokens.fonts.bodyBold,
                     fontSize: option.previewSize,
-                    fontWeight: "800",
                     letterSpacing: tokens.letterSpacing,
                     lineHeight: option.previewSize + 6,
                     textAlign: "center",
@@ -446,8 +454,8 @@ export function AccessibilityBar({
                 <Text
                   style={{
                     color: selected ? tokens.primaryText : tokens.muted,
+                    fontFamily: tokens.fonts.bodySemiBold,
                     fontSize: Math.max(12, tokens.smallFontSize - 1),
-                    fontWeight: "700",
                     letterSpacing: tokens.letterSpacing,
                     lineHeight: lineHeightFor(
                       Math.max(12, tokens.smallFontSize - 1),
@@ -511,7 +519,7 @@ export function AccessibilityBar({
                 style={[
                   styles.speechCard,
                   {
-                    backgroundColor: selected ? tokens.primary : tokens.bg,
+                    backgroundColor: selected ? tokens.primary : tokens.surfaceSand,
                     borderColor: selected ? tokens.primary : tokens.controlBorder,
                     borderWidth: tokens.borderWidth,
                   },
@@ -527,8 +535,8 @@ export function AccessibilityBar({
                   style={{
                     color: selected ? tokens.primaryText : tokens.text,
                     flexShrink: 1,
+                    fontFamily: tokens.fonts.bodySemiBold,
                     fontSize: tokens.smallFontSize,
-                    fontWeight: "700",
                     letterSpacing: tokens.letterSpacing,
                     lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
                   }}
@@ -565,14 +573,12 @@ const styles = StyleSheet.create({
   },
   heading: {
     flexShrink: 1,
-    fontWeight: "800",
     textAlign: "left",
   },
   group: {
     gap: 8,
   },
   groupLabel: {
-    fontWeight: "800",
     textAlign: "left",
   },
   optionRow: {
@@ -638,7 +644,7 @@ const styles = StyleSheet.create({
   },
   resetButton: {
     minHeight: MIN_TOUCH_TARGET,
-    borderRadius: 12,
+    borderRadius: 999,
     alignItems: "center",
     justifyContent: "center",
   },

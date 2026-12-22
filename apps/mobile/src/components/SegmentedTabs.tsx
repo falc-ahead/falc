@@ -167,7 +167,7 @@ export function SegmentedTabs<T extends string>({
       style={[
         styles.track,
         {
-          backgroundColor: tokens.surfaceMuted,
+          backgroundColor: tokens.surfaceSand,
           borderColor: tokens.border,
           borderWidth: tokens.borderWidth,
         },
@@ -210,10 +210,10 @@ export function SegmentedTabs<T extends string>({
               <View style={styles.tabContent}>
                 <Text
                   style={{
-                    color: selected ? tokens.primary : tokens.muted,
+                    color: selected ? tokens.text : tokens.muted,
                     flexShrink: 1,
+                    fontFamily: tokens.fonts.bodySemiBold,
                     fontSize: tokens.baseFontSize,
-                    fontWeight: "700",
                     letterSpacing: tokens.letterSpacing,
                     lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
                     textAlign: "center",
@@ -234,7 +234,12 @@ export function SegmentedTabs<T extends string>({
                         styles.badgeText,
                         {
                           color: tokens.primaryText,
-                          fontSize: tokens.smallFontSize - 2,
+                          fontFamily: tokens.fonts.monoMedium,
+                          fontSize: Math.max(12, tokens.smallFontSize - 2),
+                          lineHeight: lineHeightFor(
+                            Math.max(12, tokens.smallFontSize - 2),
+                            tokens,
+                          ),
                         },
                       ]}
                     >
@@ -254,7 +259,7 @@ export function SegmentedTabs<T extends string>({
 const styles = StyleSheet.create({
   track: {
     padding: 4,
-    borderRadius: 16,
+    borderRadius: 999,
   },
   trackInner: {
     position: "relative",
@@ -267,7 +272,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 0,
     top: 0,
-    borderRadius: 12,
+    borderRadius: 999,
   },
   tab: {
     flexGrow: 1,
@@ -279,7 +284,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 12,
+    borderRadius: 999,
   },
   tabContent: {
     flexDirection: "row",
@@ -292,12 +297,11 @@ const styles = StyleSheet.create({
     minWidth: 22,
     paddingHorizontal: 6,
     paddingVertical: 2,
-    borderRadius: 11,
+    borderRadius: 999,
     alignItems: "center",
     justifyContent: "center",
   },
   badgeText: {
-    fontWeight: "700",
     fontVariant: ["tabular-nums"],
     textAlign: "center",
   },

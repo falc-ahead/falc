@@ -448,6 +448,7 @@ export function BottomSheet({
                         styles.title,
                         {
                           color: tokens.text,
+                          fontFamily: tokens.fonts.display,
                           fontSize: tokens.headingFontSize,
                           letterSpacing: headingTracking(
                             tokens.headingFontSize,
@@ -468,6 +469,7 @@ export function BottomSheet({
                           styles.subtitle,
                           {
                             color: tokens.muted,
+                            fontFamily: tokens.fonts.body,
                             fontSize: tokens.smallFontSize,
                             letterSpacing: tokens.letterSpacing,
                             lineHeight: lineHeightFor(
@@ -563,7 +565,6 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   title: {
-    fontWeight: "800",
     textAlign: "center",
   },
   subtitle: {
