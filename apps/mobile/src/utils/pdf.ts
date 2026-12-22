@@ -84,11 +84,12 @@ const SANS_STACK = `"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe
 const MONO_STACK = `"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace`;
 
 /**
- * Static folded-`F` Lucis monogram. Never interpolate dynamic data into this
- * markup so the brand asset stays byte-identical for every document.
+ * Static folded-document Lucis monogram with `F` cutout. Never interpolate
+ * dynamic data into this markup so the brand asset stays byte-identical for
+ * every document.
  */
 const FALC_MONOGRAM_SVG =
-  '<svg width="20" height="20" viewBox="0 0 60 60" fill="none" aria-hidden="true"><g transform="skewX(-10) translate(11 0)"><path d="M9 5H37.5V15.5H21.5V25.5H38.5L36 35.5H21.5V54H8.5L9 5Z" fill="#151918"/><path d="M40.5 5L49.5 14H40.5V5Z" fill="#151918"/></g></svg>';
+  '<svg width="20" height="20" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M17 3H38.5V12.5A4 4 0 0 0 42.5 16.5H52V48A9 9 0 0 1 43 57H17A9 9 0 0 1 8 48V12A9 9 0 0 1 17 3ZM22 21.5A3.5 3.5 0 0 0 18.5 25V45.25A3.25 3.25 0 0 0 25 45.25V39.5H33A3 3 0 0 0 33 33.5H25V27.5H38.5A3 3 0 0 0 38.5 21.5Z" fill="#151918" fill-rule="evenodd"/><path d="M41 3L52 14H42.5A1.5 1.5 0 0 1 41 12.5Z" fill="#151918"/></svg>';
 
 function renderAction(action: FalcAction, index: number): string {
   const details: string[] = [];

@@ -76,9 +76,9 @@ const BASE_RESET = `
 /* Brand primitives                                                          */
 /* ------------------------------------------------------------------------- */
 
-/** Folded-`F` monogram — identical paths to FalcLogo.tsx and pdf.ts. */
+/** Folded-document monogram with `F` cutout — identical paths to FalcLogo.tsx and pdf.ts. */
 function monogramSvg(color, size, extraStyle = "") {
-  return `<svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:${size}px;height:${size}px;flex:0 0 auto;transform:translateX(-5%);${extraStyle}"><g transform="skewX(-10) translate(11 0)"><path d="M9 5H37.5V15.5H21.5V25.5H38.5L36 35.5H21.5V54H8.5L9 5Z" fill="${color}"/><path d="M40.5 5L49.5 14H40.5V5Z" fill="${color}"/></g></svg>`;
+  return `<svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:${size}px;height:${size}px;flex:0 0 auto;${extraStyle}"><path d="M17 3H38.5V12.5A4 4 0 0 0 42.5 16.5H52V48A9 9 0 0 1 43 57H17A9 9 0 0 1 8 48V12A9 9 0 0 1 17 3ZM22 21.5A3.5 3.5 0 0 0 18.5 25V45.25A3.25 3.25 0 0 0 25 45.25V39.5H33A3 3 0 0 0 33 33.5H25V27.5H38.5A3 3 0 0 0 38.5 21.5Z" fill="${color}" fill-rule="evenodd"/><path d="M41 3L52 14H42.5A1.5 1.5 0 0 1 41 12.5Z" fill="${color}"/></svg>`;
 }
 
 function page({ width, height, background, css, body }) {
@@ -125,7 +125,7 @@ function logoTemplate() {
 `,
     body: `
   <div class="squircle"></div>
-  <div class="center">${monogramSvg(PALETTE.alabaster, 500)}</div>
+  <div class="center">${monogramSvg(PALETTE.alabaster, 520)}</div>
 `,
   });
 }
@@ -245,7 +245,7 @@ function iconTemplate() {
       #151918; }
   .center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 `,
-    body: `<div class="center">${monogramSvg(PALETTE.alabaster, 500)}</div>`,
+    body: `<div class="center">${monogramSvg(PALETTE.alabaster, 520)}</div>`,
   });
 }
 
@@ -272,7 +272,7 @@ function splashIconTemplate() {
       radial-gradient(circle at 50% 44%, rgba(168, 230, 207, 0.16) 0%, rgba(168, 230, 207, 0) 36%),
       ${PALETTE.alabaster}; }
   .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translateY(-10px); }
-  .word { font-family: 'Newsreader', serif; font-weight: 500; font-size: 236px; line-height: 0.9; letter-spacing: -0.045em; color: ${PALETTE.charcoal}; margin-top: 22px; padding-right: 14px; }
+  .word { font-family: 'Newsreader', serif; font-weight: 500; font-size: 236px; line-height: 0.9; letter-spacing: -0.045em; color: ${PALETTE.charcoal}; margin-top: 22px; }
 `,
     body: `
   <div class="center">
@@ -296,7 +296,7 @@ function faviconTemplate(scale = 1) {
       radial-gradient(circle at 100% 60%, rgba(143, 124, 240, 0.36) 0%, rgba(143, 124, 240, 0) 48%),
       ${PALETTE.charcoal}; display: flex; align-items: center; justify-content: center; transform: scale(${scale}); transform-origin: top left; }
 `,
-    body: `<div class="tile">${monogramSvg(PALETTE.alabaster, 38)}</div>`,
+    body: `<div class="tile">${monogramSvg(PALETTE.alabaster, 40)}</div>`,
   });
 }
 
@@ -544,6 +544,9 @@ const ASSETS = [
     checks: [
       { name: "corner alpha=0", pixel: [0, 0], alpha: 0 },
       { name: "center opaque", pixel: [512, 512], alpha: 255 },
+      { name: "F cutout alpha=0", pixel: [449, 562], alpha: 0 },
+      { name: "fold flap opaque", pixel: [623, 366], alpha: 255 },
+      { name: "fold crease alpha=0", pixel: [642, 399], alpha: 0 },
     ],
   },
   {

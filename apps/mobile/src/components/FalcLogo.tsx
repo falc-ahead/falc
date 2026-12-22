@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import Svg, { G, Path } from "react-native-svg";
+import Svg, { Path } from "react-native-svg";
 
 import {
   getThemeTokens,
@@ -17,8 +17,9 @@ export interface FalcMonogramProps {
 }
 
 /**
- * Original folded-corner `F` monogram. Purely decorative: the wordmark or
- * surrounding heading carries its meaning for assistive technology.
+ * Folded-corner document monogram with a negative-space `F` cutout. Purely
+ * decorative: the wordmark or surrounding heading carries its meaning for
+ * assistive technology.
  */
 export function FalcMonogram({
   size = 28,
@@ -34,13 +35,15 @@ export function FalcMonogram({
       accessibilityElementsHidden
       importantForAccessibility="no"
     >
-      <G transform="skewX(-10) translate(11, 0)">
-        <Path
-          d="M9 5H37.5V15.5H21.5V25.5H38.5L36 35.5H21.5V54H8.5L9 5Z"
-          fill={color}
-        />
-        <Path d="M40.5 5L49.5 14H40.5V5Z" fill={color} />
-      </G>
+      <Path
+        d="M17 3H38.5V12.5A4 4 0 0 0 42.5 16.5H52V48A9 9 0 0 1 43 57H17A9 9 0 0 1 8 48V12A9 9 0 0 1 17 3ZM22 21.5A3.5 3.5 0 0 0 18.5 25V45.25A3.25 3.25 0 0 0 25 45.25V39.5H33A3 3 0 0 0 33 33.5H25V27.5H38.5A3 3 0 0 0 38.5 21.5Z"
+        fill={color}
+        fillRule="evenodd"
+      />
+      <Path
+        d="M41 3L52 14H42.5A1.5 1.5 0 0 1 41 12.5Z"
+        fill={color}
+      />
     </Svg>
   );
 }
