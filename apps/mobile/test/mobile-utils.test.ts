@@ -11,10 +11,13 @@ import {
 
 import {
   DEFAULT_ACCESSIBILITY_PREFS,
+  DYS_FONTS,
   getCardShadow,
+  getPillShadow,
   getThemeTokens,
   headingLineHeightFor,
   headingTracking,
+  STANDARD_FONTS,
 } from "../src/theme.js";
 import {
   EASE_IN_OUT_BEZIER,
@@ -184,33 +187,78 @@ describe("getThemeTokens", () => {
   });
 });
 
-describe("Calm Editorial Paper tokens", () => {
-  it("exposes the new surface, primarySoft and border tokens in light mode", () => {
+describe("Lucis FALC AAA tokens", () => {
+  const LIGHT_SURFACE_NAMES = [
+    "bg",
+    "surface",
+    "surfaceMuted",
+    "primarySoft",
+    "surfaceSand",
+    "surfaceLavender",
+    "surfaceBlush",
+    "surfaceSage",
+  ] as const;
+
+  it("exposes the Lucis FALC AAA palette verbatim in light mode", () => {
     const tokens = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
-    assert.equal(tokens.surfaceMuted, "#ECE9E1");
-    assert.equal(tokens.primarySoft, "#E8EEFC");
-    assert.equal(tokens.borderStrong, "#C8C4B9");
-    assert.equal(tokens.controlBorder, "#767066");
+    assert.equal(tokens.bg, "#F9F9F6");
+    assert.equal(tokens.surface, "#FFFFFF");
+    assert.equal(tokens.surfaceMuted, "#F4F3EC");
+    assert.equal(tokens.surfaceSand, "#F4F3EC");
+    assert.equal(tokens.surfaceLavender, "#EEECF9");
+    assert.equal(tokens.surfaceBlush, "#F9EFEF");
+    assert.equal(tokens.surfaceSage, "#E7F2EE");
+    assert.equal(tokens.text, "#151918");
+    assert.equal(tokens.muted, "#494F4E");
+    assert.equal(tokens.primary, "#151918");
+    assert.equal(tokens.primarySoft, "#F4F3EC");
+    assert.equal(tokens.primaryText, "#FFFFFF");
+    assert.equal(tokens.border, "#E4E6E9");
+    assert.equal(tokens.borderStrong, "#C9CBC8");
+    assert.equal(tokens.controlBorder, "#5F6664");
+    assert.equal(tokens.successBg, "#E6F3EB");
+    assert.equal(tokens.successText, "#15522F");
+    assert.equal(tokens.warnBg, "#FBF2DF");
+    assert.equal(tokens.warnText, "#7A3B00");
+    assert.equal(tokens.dangerBg, "#FCEAEA");
+    assert.equal(tokens.dangerText, "#8C1D1D");
     assert.equal(tokens.borderWidth, 1);
     assert.equal(tokens.elevationEnabled, true);
     assert.equal(tokens.isDysMode, false);
   });
 
-  it("keeps high-contrast surfaces and hard 2px borders", () => {
+  it("exposes the high-contrast palette verbatim with hard 2px borders and no aura", () => {
     const tokens = getThemeTokens({
       ...DEFAULT_ACCESSIBILITY_PREFS,
       highContrast: true,
     });
+    assert.equal(tokens.bg, "#000000");
+    assert.equal(tokens.surface, "#111111");
     assert.equal(tokens.surfaceMuted, "#1C1C1C");
+    assert.equal(tokens.surfaceSand, "#141414");
+    assert.equal(tokens.surfaceLavender, "#141414");
+    assert.equal(tokens.surfaceBlush, "#141414");
+    assert.equal(tokens.surfaceSage, "#141414");
+    assert.equal(tokens.text, "#FFFFFF");
+    assert.equal(tokens.muted, "#E5E7EB");
+    assert.equal(tokens.primary, "#FACC15");
     assert.equal(tokens.primarySoft, "#2A2400");
+    assert.equal(tokens.primaryText, "#000000");
+    assert.equal(tokens.border, "#FFFFFF");
     assert.equal(tokens.borderStrong, "#FFFFFF");
     assert.equal(tokens.controlBorder, "#FFFFFF");
+    assert.equal(tokens.successBg, "#052E16");
+    assert.equal(tokens.successText, "#BBF7D0");
+    assert.equal(tokens.warnBg, "#451A03");
+    assert.equal(tokens.warnText, "#FDE68A");
+    assert.equal(tokens.dangerBg, "#450A0A");
+    assert.equal(tokens.dangerText, "#FECACA");
     assert.equal(tokens.borderWidth, 2);
     assert.equal(tokens.elevationEnabled, false);
     assert.equal(tokens.isHighContrast, true);
   });
 
-  it("clears WCAG 1.4.11 non-text contrast for control borders", () => {
+  it("clears WCAG 1.4.11 non-text contrast for control borders on every surface", () => {
     const palettes = [
       getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS),
       getThemeTokens({ ...DEFAULT_ACCESSIBILITY_PREFS, highContrast: true }),
@@ -218,14 +266,8 @@ describe("Calm Editorial Paper tokens", () => {
 
     for (const tokens of palettes) {
       const themeName = tokens.isHighContrast ? "high contrast" : "light";
-      const surfaces = {
-        bg: tokens.bg,
-        surface: tokens.surface,
-        surfaceMuted: tokens.surfaceMuted,
-        primarySoft: tokens.primarySoft,
-      };
-
-      for (const [surfaceName, background] of Object.entries(surfaces)) {
+      for (const surfaceName of LIGHT_SURFACE_NAMES) {
+        const background = tokens[surfaceName];
         const ratio = contrastRatio(tokens.controlBorder, background);
         assert.ok(
           ratio >= 3,
@@ -244,21 +286,49 @@ describe("Calm Editorial Paper tokens", () => {
     assert.equal(dys.elevationEnabled, true);
   });
 
-  it("clears every WCAG AAA text pairing across light surfaces", () => {
+  it("switches display fonts to Instrument Sans SemiBold in dyslexia mode", () => {
+    const standard = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
+    assert.equal(standard.fonts.display, "Newsreader_400Regular");
+    assert.equal(standard.fonts.displayMedium, "Newsreader_500Medium");
+    assert.equal(standard.fonts.body, "InstrumentSans_400Regular");
+    assert.equal(standard.fonts.bodyMedium, "InstrumentSans_500Medium");
+    assert.equal(standard.fonts.bodySemiBold, "InstrumentSans_600SemiBold");
+    assert.equal(standard.fonts.bodyBold, "InstrumentSans_700Bold");
+    assert.equal(standard.fonts.mono, "IBMPlexMono_400Regular");
+    assert.equal(standard.fonts.monoMedium, "IBMPlexMono_500Medium");
+    assert.equal(standard.fonts.monoSemiBold, "IBMPlexMono_600SemiBold");
+    assert.deepEqual(standard.fonts, STANDARD_FONTS);
+
+    const dys = getThemeTokens({
+      ...DEFAULT_ACCESSIBILITY_PREFS,
+      dysMode: true,
+    });
+    assert.equal(dys.fonts.display, "InstrumentSans_600SemiBold");
+    assert.equal(dys.fonts.displayMedium, "InstrumentSans_600SemiBold");
+    assert.deepEqual(dys.fonts, DYS_FONTS);
+  });
+
+  it("enables the aura in light mode only", () => {
+    const light = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
+    assert.equal(light.auraEnabled, true);
+
+    const highContrast = getThemeTokens({
+      ...DEFAULT_ACCESSIBILITY_PREFS,
+      highContrast: true,
+    });
+    assert.equal(highContrast.auraEnabled, false);
+  });
+
+  it("clears every WCAG AAA text pairing across all 8 light surfaces", () => {
     const tokens = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
-    const surfaces = {
-      bg: tokens.bg,
-      surface: tokens.surface,
-      surfaceMuted: tokens.surfaceMuted,
-      primarySoft: tokens.primarySoft,
-    };
     const foregrounds = {
       text: tokens.text,
       muted: tokens.muted,
       primary: tokens.primary,
     };
 
-    for (const [surfaceName, background] of Object.entries(surfaces)) {
+    for (const surfaceName of LIGHT_SURFACE_NAMES) {
+      const background = tokens[surfaceName];
       for (const [tokenName, foreground] of Object.entries(foregrounds)) {
         const ratio = contrastRatio(foreground, background);
         assert.ok(
@@ -308,10 +378,12 @@ describe("Calm Editorial Paper tokens", () => {
 describe("optical typography helpers", () => {
   it("tightens tracking only for large display headings", () => {
     const tokens = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
-    assert.equal(headingTracking(30, tokens), -0.5);
+    assert.equal(headingTracking(30, tokens), -0.7);
+    assert.equal(headingTracking(28, tokens), -0.7);
     assert.equal(headingTracking(26, tokens), -0.5);
-    assert.equal(headingTracking(22, tokens), -0.3);
+    assert.equal(headingTracking(22, tokens), -0.5);
     assert.equal(headingTracking(20, tokens), -0.3);
+    assert.equal(headingTracking(18, tokens), -0.3);
     assert.equal(headingTracking(17, tokens), 0);
   });
 
@@ -343,10 +415,10 @@ describe("getCardShadow", () => {
     const tokens = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
     assert.deepEqual(getCardShadow(tokens), {
       shadowColor: tokens.text,
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.05,
-      shadowRadius: 8,
-      elevation: 1,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.04,
+      shadowRadius: 16,
+      elevation: 2,
     });
   });
 
@@ -356,6 +428,27 @@ describe("getCardShadow", () => {
       highContrast: true,
     });
     assert.deepEqual(getCardShadow(tokens), {});
+  });
+});
+
+describe("getPillShadow", () => {
+  it("gives pills a soft floating shadow in the light theme", () => {
+    const tokens = getThemeTokens(DEFAULT_ACCESSIBILITY_PREFS);
+    assert.deepEqual(getPillShadow(tokens), {
+      shadowColor: "#151918",
+      shadowOffset: { width: 0, height: 10 },
+      shadowOpacity: 0.08,
+      shadowRadius: 24,
+      elevation: 4,
+    });
+  });
+
+  it("stays flat in high contrast mode", () => {
+    const tokens = getThemeTokens({
+      ...DEFAULT_ACCESSIBILITY_PREFS,
+      highContrast: true,
+    });
+    assert.deepEqual(getPillShadow(tokens), {});
   });
 });
 
@@ -738,11 +831,10 @@ describe("buildFalcPrintHtml", () => {
     assert.ok(html.includes("Aucune donnée personnelle détectée"));
   });
 
-  it("shares the Calm Editorial Paper palette with the app theme", () => {
+  it("shares the Lucis FALC AAA palette with the app theme", () => {
     const html = buildFalcPrintHtml(makeResult(SAMPLE_DOCUMENT));
-    assert.ok(html.includes("#F6F5F1"), "paper background token");
-    assert.ok(html.includes("#143FAE"), "cobalt accent token");
-    assert.ok(html.includes("#111318"), "ink colour token");
+    assert.ok(html.includes("#F9F9F6"), "paper background token");
+    assert.ok(html.includes("#151918"), "ink and accent token");
     assert.ok(html.includes("font-variant-numeric: tabular-nums"));
     assert.ok(html.includes("letter-spacing: -0.02em"));
     assert.ok(html.includes("html, body { background: #FFFFFF; }"));

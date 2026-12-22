@@ -34,6 +34,10 @@ export interface ThemePalette {
   bg: string;
   surface: string;
   surfaceMuted: string;
+  surfaceSand: string;
+  surfaceLavender: string;
+  surfaceBlush: string;
+  surfaceSage: string;
   text: string;
   muted: string;
   primary: string;
@@ -56,6 +60,38 @@ export interface ThemePalette {
   dangerText: string;
 }
 
+export interface ThemeFonts {
+  display: string;
+  displayMedium: string;
+  body: string;
+  bodyMedium: string;
+  bodySemiBold: string;
+  bodyBold: string;
+  mono: string;
+  monoMedium: string;
+  monoSemiBold: string;
+}
+
+/** Lucis FALC typography: editorial Newsreader display, Instrument Sans body, Plex mono. */
+export const STANDARD_FONTS: ThemeFonts = {
+  display: "Newsreader_400Regular",
+  displayMedium: "Newsreader_500Medium",
+  body: "InstrumentSans_400Regular",
+  bodyMedium: "InstrumentSans_500Medium",
+  bodySemiBold: "InstrumentSans_600SemiBold",
+  bodyBold: "InstrumentSans_700Bold",
+  mono: "IBMPlexMono_400Regular",
+  monoMedium: "IBMPlexMono_500Medium",
+  monoSemiBold: "IBMPlexMono_600SemiBold",
+};
+
+/** Dyslexia mode swaps the serif display face for a legible sans semi-bold. */
+export const DYS_FONTS: ThemeFonts = {
+  ...STANDARD_FONTS,
+  display: "InstrumentSans_600SemiBold",
+  displayMedium: "InstrumentSans_600SemiBold",
+};
+
 export interface ThemeTokens extends ThemePalette {
   baseFontSize: number;
   headingFontSize: number;
@@ -66,30 +102,35 @@ export interface ThemeTokens extends ThemePalette {
   borderWidth: number;
   isDysMode: boolean;
   elevationEnabled: boolean;
+  auraEnabled: boolean;
+  fonts: ThemeFonts;
 }
 
 /**
- * Light "Calm Editorial Paper" palette. Every text colour clears WCAG AAA
- * (7:1) on every light surface (`bg`, `surface`, `surfaceMuted`, `primarySoft`),
- * and white clears it on the `primary` fill.
+ * Light "Lucis FALC AAA" palette. Every text colour clears WCAG AAA (7:1) on
+ * all eight light surfaces, and `controlBorder` clears WCAG 1.4.11 (3:1).
  */
 const LIGHT_PALETTE: ThemePalette = {
-  bg: "#F6F5F1",
+  bg: "#F9F9F6",
   surface: "#FFFFFF",
-  surfaceMuted: "#ECE9E1",
-  text: "#111318",
-  muted: "#424B5A",
-  primary: "#143FAE",
-  primarySoft: "#E8EEFC",
+  surfaceMuted: "#F4F3EC",
+  surfaceSand: "#F4F3EC",
+  surfaceLavender: "#EEECF9",
+  surfaceBlush: "#F9EFEF",
+  surfaceSage: "#E7F2EE",
+  text: "#151918",
+  muted: "#494F4E",
+  primary: "#151918",
+  primarySoft: "#F4F3EC",
   primaryText: "#FFFFFF",
-  border: "#DFDCD4",
-  borderStrong: "#C8C4B9",
-  controlBorder: "#767066",
-  successBg: "#E6F4EA",
-  successText: "#115129",
-  warnBg: "#FEF3DC",
+  border: "#E4E6E9",
+  borderStrong: "#C9CBC8",
+  controlBorder: "#5F6664",
+  successBg: "#E6F3EB",
+  successText: "#15522F",
+  warnBg: "#FBF2DF",
   warnText: "#7A3B00",
-  dangerBg: "#FDE8E8",
+  dangerBg: "#FCEAEA",
   dangerText: "#8C1D1D",
 };
 
@@ -98,6 +139,10 @@ const HIGH_CONTRAST_PALETTE: ThemePalette = {
   bg: "#000000",
   surface: "#111111",
   surfaceMuted: "#1C1C1C",
+  surfaceSand: "#141414",
+  surfaceLavender: "#141414",
+  surfaceBlush: "#141414",
+  surfaceSage: "#141414",
   text: "#FFFFFF",
   muted: "#E5E7EB",
   primary: "#FACC15",
@@ -142,6 +187,8 @@ export function getThemeTokens(prefs: AccessibilityPrefs): ThemeTokens {
     borderWidth: prefs.highContrast ? 2 : 1,
     isDysMode: prefs.dysMode,
     elevationEnabled: !prefs.highContrast,
+    auraEnabled: !prefs.highContrast,
+    fonts: prefs.dysMode ? DYS_FONTS : STANDARD_FONTS,
   };
 }
 
@@ -158,10 +205,13 @@ export function headingTracking(fontSize: number, tokens: ThemeTokens): number {
   if (tokens.isDysMode) {
     return tokens.letterSpacing;
   }
-  if (fontSize >= 26) {
+  if (fontSize >= 28) {
+    return -0.7;
+  }
+  if (fontSize >= 22) {
     return -0.5;
   }
-  if (fontSize >= 20) {
+  if (fontSize >= 18) {
     return -0.3;
   }
   return 0;
@@ -194,9 +244,26 @@ export function getCardShadow(tokens: ThemeTokens): CardShadowStyle {
   }
   return {
     shadowColor: tokens.text,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 1,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.04,
+    shadowRadius: 16,
+    elevation: 2,
+  };
+}
+
+/**
+ * Floating pill shadow used by the Lucis bottom navigation and filter pills.
+ * Stays flat in high contrast where hard borders carry the separation.
+ */
+export function getPillShadow(tokens: ThemeTokens): CardShadowStyle {
+  if (!tokens.elevationEnabled) {
+    return {};
+  }
+  return {
+    shadowColor: "#151918",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.08,
+    shadowRadius: 24,
+    elevation: 4,
   };
 }
