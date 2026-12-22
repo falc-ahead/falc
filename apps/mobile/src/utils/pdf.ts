@@ -240,7 +240,6 @@ const PRINT_CSS = `
     main { max-width: none; padding: 0; }
     .sheet { border: none; border-radius: 0; padding: 0; box-shadow: none; }
     .action, .falc-section, .score-card, .glossary-entry { break-inside: avoid; }
-    .score-card, .action { box-shadow: none; }
   }
 `;
 

@@ -47,7 +47,8 @@ export interface ThemePalette {
   borderStrong: string;
   /**
    * Outline for interactive controls (chips, switches, checkbox rings, reset
-   * buttons). Guaranteed >= 3:1 against `bg`, `surface` and `primarySoft` in
+   * buttons). Guaranteed >= 3:1 against `bg`, `surface`, `primarySoft`,
+   * `surfaceSand`, `surfaceLavender`, `surfaceBlush` and `surfaceSage` in
    * every palette so WCAG 1.4.11 non-text contrast always holds. Keep the
    * softer `border` token for decorative card edges only.
    */
@@ -260,7 +261,7 @@ export function getPillShadow(tokens: ThemeTokens): CardShadowStyle {
     return {};
   }
   return {
-    shadowColor: "#151918",
+    shadowColor: tokens.text,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.08,
     shadowRadius: 24,

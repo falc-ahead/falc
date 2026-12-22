@@ -84,6 +84,7 @@ export function FalcLogo({
           gap: size === "sm" ? 6 : size === "md" ? 8 : 10,
         },
       ]}
+      accessible={size === "lg"}
       accessibilityRole={size === "lg" ? "header" : undefined}
     >
       <FalcMonogram size={dimensions.monogram} color={color} />

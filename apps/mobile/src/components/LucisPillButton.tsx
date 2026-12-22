@@ -108,8 +108,10 @@ export function LucisPillButton({
       : undefined;
 
   const labelFontSize = tokens.baseFontSize;
-  const subtitleFontSize = Math.max(11, tokens.smallFontSize - 3);
+  const subtitleFontSize = Math.max(12, tokens.smallFontSize - 2);
   const subtitleTracking = tokens.isDysMode ? tokens.letterSpacing : 0.8;
+  const resolvedAccessibilityLabel =
+    accessibilityLabel ?? (subtitle ? `${label}. ${subtitle}` : label);
 
   if (isPrimary) {
     const palette = primaryPalette(tokens, isWarn);
@@ -123,7 +125,7 @@ export function LucisPillButton({
         haptic={haptic ?? "light"}
         disabled={resolvedDisabled}
         onPress={onPress}
-        accessibilityLabel={accessibilityLabel ?? label}
+        accessibilityLabel={resolvedAccessibilityLabel}
         accessibilityHint={accessibilityHint}
         accessibilityState={resolvedAccessibilityState}
         style={[

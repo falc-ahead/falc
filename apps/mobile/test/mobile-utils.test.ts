@@ -882,10 +882,18 @@ describe("buildFalcPrintHtml", () => {
       "one checkbox per action",
     );
     assert.ok(checkboxes.length > 0, "sample document must contain actions");
-    assert.ok(
-      /<li class="action">[\s\S]*?<span class="action-checkbox" aria-hidden="true"><\/span>[\s\S]*?<\/li>/.test(html),
-      "checkbox is rendered inside each action row",
+    const actionItems = html.match(/<li class="action">[\s\S]*?<\/li>/g) ?? [];
+    assert.equal(
+      actionItems.length,
+      SAMPLE_DOCUMENT.actions.length,
+      "one action row per action",
     );
+    for (const actionItem of actionItems) {
+      assert.ok(
+        actionItem.includes('<span class="action-checkbox" aria-hidden="true"></span>'),
+        "checkbox is rendered inside each action row",
+      );
+    }
   });
 
   it("uses Lucis editorial typography, offline-only font stacks and paper surfaces", () => {

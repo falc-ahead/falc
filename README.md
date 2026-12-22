@@ -13,7 +13,7 @@
   <img alt="Mistral AI" src="https://img.shields.io/badge/AI-Mistral-151918?style=flat-square&logo=mistralai&logoColor=white&labelColor=272D2B">
   <img alt="Zéro stockage" src="https://img.shields.io/badge/privacy-z%C3%A9ro%20stockage-15522F?style=flat-square&labelColor=272D2B">
   <img alt="Expo" src="https://img.shields.io/badge/app-iOS%20%C2%B7%20Android%20%C2%B7%20Web-151918?style=flat-square&logo=expo&logoColor=white&labelColor=272D2B">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-180%20passing-15522F?style=flat-square&labelColor=272D2B">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-189%20passing-15522F?style=flat-square&labelColor=272D2B">
 </p>
 
 ---
@@ -64,7 +64,7 @@ npm run dev:mobile   # QR code Expo Go (iOS / Android) ou W pour la version Web
 Pour activer le mode **live** avec OCR et traduction sur vos propres courriers, copiez `.env.example` vers `.env` et renseignez `MISTRAL_API_KEY`.
 
 ```bash
-npm test             # 180 tests (core · api · mobile · eval)
+npm test             # 189 tests (core · api · mobile · eval)
 npm run typecheck    # TypeScript strict, zéro erreur
 npm run eval         # Banc d'évaluation sur 12 courriers français
 ```

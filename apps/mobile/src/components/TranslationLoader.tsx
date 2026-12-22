@@ -57,6 +57,9 @@ export function TranslationLoader({
 
         <View style={styles.headerText}>
           <Text
+            accessible={false}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
             style={{
               color: tokens.muted,
               fontFamily: tokens.fonts.mono,

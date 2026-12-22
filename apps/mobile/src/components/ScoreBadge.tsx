@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { useId, type JSX } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Svg, {
@@ -196,6 +196,7 @@ export function ScoreBadge({
   prefs,
 }: ScoreBadgeProps): JSX.Element {
   const tokens = getThemeTokens(prefs);
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const finalScore = Math.round(result.finalAudit.score);
   const initialScore = Math.round(result.initialAudit.score);
   const status = scoreStatus(finalScore, tokens);
@@ -265,7 +266,7 @@ export function ScoreBadge({
             importantForAccessibility="no"
           >
             <Defs>
-              <RadialGradient id="falcAuraRose" cx="52%" cy="18%" r="46%">
+              <RadialGradient id={`falcAuraRose-${uid}`} cx="52%" cy="18%" r="46%">
                 {[
                   <Stop
                     key="rose-in"
@@ -281,7 +282,7 @@ export function ScoreBadge({
                   />,
                 ]}
               </RadialGradient>
-              <RadialGradient id="falcAuraPeach" cx="62%" cy="42%" r="44%">
+              <RadialGradient id={`falcAuraPeach-${uid}`} cx="62%" cy="42%" r="44%">
                 {[
                   <Stop
                     key="peach-in"
@@ -297,7 +298,7 @@ export function ScoreBadge({
                   />,
                 ]}
               </RadialGradient>
-              <RadialGradient id="falcAuraLavender" cx="54%" cy="66%" r="42%">
+              <RadialGradient id={`falcAuraLavender-${uid}`} cx="54%" cy="66%" r="42%">
                 {[
                   <Stop
                     key="lavender-in"
@@ -313,7 +314,7 @@ export function ScoreBadge({
                   />,
                 ]}
               </RadialGradient>
-              <RadialGradient id="falcAuraMint" cx="66%" cy="86%" r="40%">
+              <RadialGradient id={`falcAuraMint-${uid}`} cx="66%" cy="86%" r="40%">
                 {[
                   <Stop
                     key="mint-in"
@@ -330,7 +331,7 @@ export function ScoreBadge({
                 ]}
               </RadialGradient>
               <Pattern
-                id="falcAuraCrosshair"
+                id={`falcAuraCrosshair-${uid}`}
                 width="22"
                 height="22"
                 patternUnits="userSpaceOnUse"
@@ -350,35 +351,35 @@ export function ScoreBadge({
               y="0"
               width="360"
               height="120"
-              fill="url(#falcAuraRose)"
+              fill={`url(#falcAuraRose-${uid})`}
             />
             <Rect
               x="0"
               y="0"
               width="360"
               height="120"
-              fill="url(#falcAuraPeach)"
+              fill={`url(#falcAuraPeach-${uid})`}
             />
             <Rect
               x="0"
               y="0"
               width="360"
               height="120"
-              fill="url(#falcAuraLavender)"
+              fill={`url(#falcAuraLavender-${uid})`}
             />
             <Rect
               x="0"
               y="0"
               width="360"
               height="120"
-              fill="url(#falcAuraMint)"
+              fill={`url(#falcAuraMint-${uid})`}
             />
             <Rect
               x="0"
               y="0"
               width="360"
               height="120"
-              fill="url(#falcAuraCrosshair)"
+              fill={`url(#falcAuraCrosshair-${uid})`}
             />
             <Path
               d="M-12 88 C 62 46, 132 104, 218 66 S 318 30, 372 56"
