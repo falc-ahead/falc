@@ -833,11 +833,85 @@ describe("buildFalcPrintHtml", () => {
 
   it("shares the Lucis FALC AAA palette with the app theme", () => {
     const html = buildFalcPrintHtml(makeResult(SAMPLE_DOCUMENT));
-    assert.ok(html.includes("#F9F9F6"), "paper background token");
+    assert.ok(html.includes("#F9F9F6"), "alabaster paper background token");
     assert.ok(html.includes("#151918"), "ink and accent token");
+    assert.ok(html.includes("#F4F3EC"), "warm sand action token");
     assert.ok(html.includes("font-variant-numeric: tabular-nums"));
     assert.ok(html.includes("letter-spacing: -0.02em"));
     assert.ok(html.includes("html, body { background: #FFFFFF; }"));
+    assert.ok(
+      /@media print\s*\{[\s\S]*?html, body \{ background: #FFFFFF; \}/.test(html),
+      "white reset must live inside @media print",
+    );
+  });
+
+  it("embeds the static inline SVG folded-F monogram and lowercase falc wordmark", () => {
+    const html = buildFalcPrintHtml(makeResult(SAMPLE_DOCUMENT));
+    const monogram =
+      '<svg width="20" height="20" viewBox="0 0 60 60" fill="none" aria-hidden="true"><g transform="skewX(-10) translate(11 0)"><path d="M9 5H37.5V15.5H21.5V25.5H38.5L36 35.5H21.5V54H8.5L9 5Z" fill="#151918"/><path d="M40.5 5L49.5 14H40.5V5Z" fill="#151918"/></g></svg>';
+    assert.ok(html.includes(monogram), "exact static monogram markup");
+    assert.ok(html.includes('viewBox="0 0 60 60"'));
+    assert.ok(html.includes(">falc<"), "lowercase wordmark");
+    assert.ok(!html.includes(">FALC<"), "legacy uppercase wordmark removed");
+    assert.ok(
+      /<header>[\s\S]*viewBox="0 0 60 60"[\s\S]*<\/header>/.test(html),
+      "monogram lives inside <header>",
+    );
+  });
+
+  it("keeps the monogram byte-identical even with hostile document text", () => {
+    const hostile: FalcDocument = {
+      ...SAMPLE_DOCUMENT,
+      title: `</svg><script>alert("svg")</script>`,
+      sender: `<path d="M0 0"/>`,
+    };
+    const html = buildFalcPrintHtml(makeResult(hostile));
+    const monogram =
+      '<svg width="20" height="20" viewBox="0 0 60 60" fill="none" aria-hidden="true"><g transform="skewX(-10) translate(11 0)"><path d="M9 5H37.5V15.5H21.5V25.5H38.5L36 35.5H21.5V54H8.5L9 5Z" fill="#151918"/><path d="M40.5 5L49.5 14H40.5V5Z" fill="#151918"/></g></svg>';
+    assert.ok(html.includes(monogram));
+    assert.equal(html.split("viewBox=\"0 0 60 60\"").length - 1, 1);
+    assert.ok(!html.includes("<script>"));
+  });
+
+  it("renders a printable square checkbox on every action item", () => {
+    const html = buildFalcPrintHtml(makeResult(SAMPLE_DOCUMENT));
+    const checkboxes = html.match(/<span class="action-checkbox" aria-hidden="true"><\/span>/g) ?? [];
+    assert.equal(
+      checkboxes.length,
+      SAMPLE_DOCUMENT.actions.length,
+      "one checkbox per action",
+    );
+    assert.ok(checkboxes.length > 0, "sample document must contain actions");
+    assert.ok(
+      /<li class="action">[\s\S]*?<span class="action-checkbox" aria-hidden="true"><\/span>[\s\S]*?<\/li>/.test(html),
+      "checkbox is rendered inside each action row",
+    );
+  });
+
+  it("uses Lucis editorial typography, offline-only font stacks and paper surfaces", () => {
+    const html = buildFalcPrintHtml(makeResult(SAMPLE_DOCUMENT));
+    assert.ok(html.includes('"Newsreader", Georgia, "Times New Roman", serif'));
+    assert.ok(
+      html.includes(
+        '"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
+      ),
+    );
+    assert.ok(
+      html.includes('"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace'),
+    );
+    assert.ok(html.includes("1.5px solid #151918"), "header bottom rule");
+    assert.ok(html.includes("border-left: 2px solid #151918"), "hairline glossary rule");
+    assert.ok(html.includes("#FFFFFF"), "inner printable card surface");
+    assert.ok(!/fonts\.googleapis|fonts\.gstatic|<link\b/i.test(html), "no external CDN or font links");
+    assert.ok(!/https?:\/\//i.test(html), "zero remote URLs in printable HTML");
+  });
+
+  it("formats the score box as a tabular 'Score FALC : X/100' badge", () => {
+    const html = buildFalcPrintHtml(
+      makeResult(SAMPLE_DOCUMENT, { initialScore: 82, finalScore: 96, refined: true }),
+    );
+    assert.ok(html.includes("Score FALC : 96/100"));
+    assert.ok(html.includes("Score initial : 82/100"));
   });
 });
 

@@ -79,6 +79,17 @@ function urgencyLabel(urgency: UrgencyLevel): {
   }
 }
 
+const SERIF_STACK = `"Newsreader", Georgia, "Times New Roman", serif`;
+const SANS_STACK = `"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`;
+const MONO_STACK = `"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace`;
+
+/**
+ * Static folded-`F` Lucis monogram. Never interpolate dynamic data into this
+ * markup so the brand asset stays byte-identical for every document.
+ */
+const FALC_MONOGRAM_SVG =
+  '<svg width="20" height="20" viewBox="0 0 60 60" fill="none" aria-hidden="true"><g transform="skewX(-10) translate(11 0)"><path d="M9 5H37.5V15.5H21.5V25.5H38.5L36 35.5H21.5V54H8.5L9 5Z" fill="#151918"/><path d="M40.5 5L49.5 14H40.5V5Z" fill="#151918"/></g></svg>';
+
 function renderAction(action: FalcAction, index: number): string {
   const details: string[] = [];
 
@@ -100,9 +111,9 @@ function renderAction(action: FalcAction, index: number): string {
       : "";
 
   return `<li class="action">
-  <span class="action-number" aria-hidden="true">${index + 1}</span>
+  <span class="action-checkbox" aria-hidden="true"></span>
   <div class="action-body">
-    <p class="action-label">${escapeHtml(action.label)}</p>
+    <p class="action-label"><span class="action-number" aria-hidden="true">${index + 1}.</span> ${escapeHtml(action.label)}</p>
     <p class="action-details">${details.join(" ")}</p>
     ${docs}
   </div>
@@ -165,53 +176,70 @@ const PRINT_CSS = `
     margin: 0;
     background: ${LIGHT_TOKENS.bg};
     color: ${LIGHT_TOKENS.text};
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family: ${SANS_STACK};
     font-size: 17px;
     line-height: 1.55;
     text-align: left;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  main { max-width: 780px; margin: 0 auto; padding: 32px 24px 48px; text-align: left; }
-  header { border-bottom: 3px solid ${LIGHT_TOKENS.primary}; padding-bottom: 16px; margin-bottom: 24px; }
-  .brand { margin: 0; color: ${LIGHT_TOKENS.primary}; font-size: 20px; font-weight: 800; letter-spacing: 2px; }
-  h1 { margin: 8px 0 4px; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; text-align: left; }
-  .sender { margin: 0; color: ${LIGHT_TOKENS.muted}; font-size: 18px; font-weight: 600; }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
-  .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 2px solid transparent; }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 20px 48px; text-align: left; }
+  .sheet {
+    background: ${LIGHT_TOKENS.surface};
+    border: 1px solid ${LIGHT_TOKENS.border};
+    border-radius: 20px;
+    padding: 36px 36px 40px;
+    box-shadow: 0 16px 40px rgba(21, 25, 24, 0.06);
+  }
+  header {
+    background: ${LIGHT_TOKENS.surface};
+    border-bottom: 1.5px solid ${LIGHT_TOKENS.primary};
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; }
+  .brand svg { flex: 0 0 auto; display: block; }
+  .brand-wordmark { color: ${LIGHT_TOKENS.primary}; font-family: ${SERIF_STACK}; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; }
+  h1 { margin: 0 0 6px; font-family: ${SERIF_STACK}; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; text-align: left; }
+  .sender { margin: 0; color: ${LIGHT_TOKENS.muted}; font-family: ${SANS_STACK}; font-size: 17px; font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .badge, .pii-badge { display: inline-block; padding: 6px 12px; border-radius: 999px; font-family: ${MONO_STACK}; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; border: 1.5px solid transparent; margin: 0; }
   .urgency-high { background: ${LIGHT_TOKENS.dangerBg}; color: ${LIGHT_TOKENS.dangerText}; border-color: ${LIGHT_TOKENS.dangerText}; }
   .urgency-medium { background: ${LIGHT_TOKENS.warnBg}; color: ${LIGHT_TOKENS.warnText}; border-color: ${LIGHT_TOKENS.warnText}; }
   .urgency-low { background: ${LIGHT_TOKENS.successBg}; color: ${LIGHT_TOKENS.successText}; border-color: ${LIGHT_TOKENS.successText}; }
-  .pii-badge { background: ${LIGHT_TOKENS.successBg}; color: ${LIGHT_TOKENS.successText}; border-radius: 999px; padding: 6px 12px; font-weight: 700; margin: 0; }
-  .score-card { background: ${LIGHT_TOKENS.surface}; border: 1px solid ${LIGHT_TOKENS.border}; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(17, 19, 24, 0.05); }
-  .score-title { margin: 0; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .score-detail { margin: 4px 0 0; color: ${LIGHT_TOKENS.muted}; font-size: 15px; }
-  h2 { font-size: 22px; letter-spacing: -0.015em; line-height: 1.25; margin: 28px 0 10px; text-align: left; }
+  .pii-badge { background: ${LIGHT_TOKENS.successBg}; color: ${LIGHT_TOKENS.successText}; border-color: ${LIGHT_TOKENS.successText}; }
+  .score-card { background: ${LIGHT_TOKENS.surface}; border: 1.5px solid ${LIGHT_TOKENS.primary}; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; }
+  .score-title { margin: 0; font-family: ${MONO_STACK}; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .score-detail { margin: 4px 0 0; color: ${LIGHT_TOKENS.muted}; font-family: ${SANS_STACK}; font-size: 15px; font-variant-numeric: tabular-nums; }
+  h2 { font-family: ${SERIF_STACK}; font-size: 24px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; margin: 28px 0 10px; text-align: left; }
   p, li, dt, dd { text-align: left; }
   .summary-lines { padding-left: 22px; margin: 0 0 8px; }
   .summary-lines li { margin: 6px 0; font-size: 18px; }
   .section-lines { padding-left: 22px; margin: 0; }
   .section-lines li { margin: 8px 0; }
   .falc-section { break-inside: avoid; margin-bottom: 8px; }
-  .actions { list-style: none; padding: 0; margin: 0; counter-reset: actions; }
-  .action { display: flex; gap: 12px; border: 1px solid ${LIGHT_TOKENS.border}; border-radius: 14px; background: ${LIGHT_TOKENS.surface}; padding: 14px 16px; margin: 12px 0; break-inside: avoid; box-shadow: 0 2px 8px rgba(17, 19, 24, 0.05); }
-  .action-number { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 16px; background: ${LIGHT_TOKENS.primary}; color: ${LIGHT_TOKENS.primaryText}; font-weight: 800; text-align: center; line-height: 32px; font-variant-numeric: tabular-nums; }
-  .action-body { flex: 1 1 auto; }
+  .actions { list-style: none; padding: 0; margin: 0; }
+  .action { display: flex; align-items: flex-start; gap: 14px; border: 1px solid ${LIGHT_TOKENS.border}; border-radius: 14px; background: ${LIGHT_TOKENS.surfaceSand}; padding: 16px 18px; margin: 12px 0; break-inside: avoid; }
+  .action-checkbox { flex: 0 0 auto; display: inline-block; width: 20px; height: 20px; margin-top: 2px; border: 2px solid ${LIGHT_TOKENS.primary}; border-radius: 3px; background: ${LIGHT_TOKENS.surface}; }
+  .action-body { flex: 1 1 auto; min-width: 0; }
+  .action-number { font-family: ${MONO_STACK}; font-weight: 600; font-variant-numeric: tabular-nums; }
   .action-label { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
   .action-details { margin: 0; font-size: 16px; }
   .detail { display: block; margin: 2px 0; }
   .required-docs { margin-top: 6px; font-size: 16px; }
   .docs-list { margin: 4px 0 0; padding-left: 22px; }
   dl { margin: 0; }
-  .glossary-entry { border-left: 4px solid ${LIGHT_TOKENS.primary}; padding: 4px 0 4px 12px; margin: 10px 0; break-inside: avoid; }
-  dt { font-weight: 800; font-size: 17px; }
+  .glossary-entry { border-left: 2px solid ${LIGHT_TOKENS.primary}; padding: 4px 0 4px 12px; margin: 12px 0; break-inside: avoid; }
+  dt { font-family: ${SERIF_STACK}; font-weight: 500; font-size: 18px; }
   dd { margin: 2px 0 0; color: ${LIGHT_TOKENS.muted}; }
   .disclaimer { margin-top: 32px; border-top: 1px solid ${LIGHT_TOKENS.border}; padding-top: 16px; color: ${LIGHT_TOKENS.muted}; font-size: 15px; }
-  footer { margin-top: 28px; color: ${LIGHT_TOKENS.muted}; font-size: 14px; text-align: left; }
+  .disclaimer h2 { font-size: 20px; }
+  footer { margin-top: 28px; border-top: 1px solid ${LIGHT_TOKENS.border}; padding-top: 14px; color: ${LIGHT_TOKENS.muted}; font-family: ${MONO_STACK}; font-size: 12px; text-align: left; }
   @media print {
     html, body { background: #FFFFFF; }
     main { max-width: none; padding: 0; }
-    .action, .falc-section, .score-card { break-inside: avoid; }
+    .sheet { border: none; border-radius: 0; padding: 0; box-shadow: none; }
+    .action, .falc-section, .score-card, .glossary-entry { break-inside: avoid; }
     .score-card, .action { box-shadow: none; }
   }
 `;
@@ -250,8 +278,9 @@ export function buildFalcPrintHtml(result: TranslateResult): string {
 </head>
 <body>
   <main>
+    <div class="sheet">
     <header>
-      <p class="brand">FALC</p>
+      <p class="brand">${FALC_MONOGRAM_SVG}<span class="brand-wordmark">falc</span></p>
       <h1>${title}</h1>
       <p class="sender">${escapeHtml(document.sender)}</p>
     </header>
@@ -282,6 +311,7 @@ export function buildFalcPrintHtml(result: TranslateResult): string {
     <footer>
       <p>${modeLabel}. Aucune donnée n'est stockée : ce document vit uniquement dans la mémoire de l'appareil.</p>
     </footer>
+    </div>
   </main>
 </body>
 </html>`;
