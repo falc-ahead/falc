@@ -10,6 +10,7 @@ import type { TranslateResult } from "@falc/core";
 
 import { AccessibilityBar } from "./src/components/AccessibilityBar";
 import { BottomSheet } from "./src/components/BottomSheet";
+import { useFalcFonts } from "./src/fonts";
 import { HomeScreen } from "./src/screens/HomeScreen";
 import { ResultScreen } from "./src/screens/ResultScreen";
 import {
@@ -35,6 +36,11 @@ import {
  * duration of the session; nothing is written to disk or logged.
  */
 export default function App(): JSX.Element {
+  // Non-blocking offline font preload: screens render immediately with the
+  // bundled Lucis families while they register, or fall back gracefully if
+  // loading fails. Nothing waits on the fonts to paint or interact.
+  useFalcFonts();
+
   const [prefs, setPrefs] = useState<AccessibilityPrefs>(
     DEFAULT_ACCESSIBILITY_PREFS,
   );

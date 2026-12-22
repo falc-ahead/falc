@@ -8,10 +8,21 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
 } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
 import { File as ExpoFile } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
+import { Ionicons } from "@expo/vector-icons";
+import Svg, {
+  Circle,
+  Defs,
+  Path,
+  Pattern,
+  RadialGradient,
+  Rect,
+  Stop,
+} from "react-native-svg";
 import {
   SAMPLE_LETTERS,
   type TranslateInput,
@@ -21,6 +32,8 @@ import {
 import { AccessibilityTrigger } from "../components/AccessibilityBar";
 import { BottomSheet } from "../components/BottomSheet";
 import { DecorativeIcon } from "../components/DecorativeIcon";
+import { FalcLogo } from "../components/FalcLogo";
+import { LucisPillButton } from "../components/LucisPillButton";
 import { PressableScale } from "../components/PressableScale";
 import { TranslationLoader } from "../components/TranslationLoader";
 import { translateLetter, type ApiMode } from "../services/api";
@@ -28,11 +41,13 @@ import {
   LARGE_TOUCH_TARGET,
   MIN_TOUCH_TARGET,
   getCardShadow,
+  getPillShadow,
   getThemeTokens,
   headingLineHeightFor,
   headingTracking,
   lineHeightFor,
   type AccessibilityPrefs,
+  type ThemeTokens,
 } from "../theme";
 import { triggerSelectionHaptic } from "../utils/haptics";
 
@@ -47,6 +62,56 @@ export interface HomeScreenProps {
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const MIN_LOADING_MS = 900;
 const LOADER_STEP_MS = 700;
+const DESKTOP_BREAKPOINT = 820;
+const DESKTOP_MAX_WIDTH = 1060;
+const MOBILE_MAX_WIDTH = 860;
+
+const PREVIEW_RING_SIZE = 44;
+const PREVIEW_RING_STROKE = 4;
+const PREVIEW_RING_RADIUS = (PREVIEW_RING_SIZE - PREVIEW_RING_STROKE) / 2;
+const PREVIEW_RING_CIRCUMFERENCE = 2 * Math.PI * PREVIEW_RING_RADIUS;
+
+const VALUE_PROPS: { title: string; description: string }[] = [
+  {
+    title: "Zéro stockage",
+    description: "Aucun document n'est écrit sur l'appareil.",
+  },
+  {
+    title: "Sas PII réversible local",
+    description:
+      "Les données sensibles sont masquées puis restaurées en mémoire.",
+  },
+  {
+    title: "Audit déterministe /100",
+    description: "Un score FALC lisible et vérifiable, sans boîte noire.",
+  },
+];
+
+const HOW_STEPS: { number: string; title: string; description: string }[] = [
+  {
+    number: "01",
+    title: "Capturer",
+    description: "Photo, PDF ou texte collé : le courrier est lu en mémoire.",
+  },
+  {
+    number: "02",
+    title: "Masquer",
+    description:
+      "Noms, adresses, numéros et IBAN sont remplacés avant l'envoi.",
+  },
+  {
+    number: "03",
+    title: "Traduire & Auditer",
+    description:
+      "Le courrier devient un texte FALC clair, vérifié par un audit local sur 100.",
+  },
+  {
+    number: "04",
+    title: "Agir",
+    description:
+      "Cochez vos démarches, écoutez le résultat et exportez un PDF imprimable.",
+  },
+];
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => {
@@ -139,7 +204,6 @@ async function removeTemporaryFile(uri: string): Promise<void> {
 /**
  * The four demo letters share three category values, so the editorial pill is
  * derived from the category and, for the two health letters, from the sender.
- * `#143FAE` on `#E8EEFC` (`primary` on `primarySoft`) is 7.68:1 — AAA.
  */
 function sampleCategoryPill(category: string, sender: string): string {
   if (category === "logement") {
@@ -155,6 +219,141 @@ function sampleCategoryPill(category: string, sender: string): string {
   return category.toUpperCase();
 }
 
+/** Lucis tinted paper per sample category. Flat dark surfaces in HC mode. */
+function sampleCardTint(pill: string, tokens: ThemeTokens): string {
+  switch (pill) {
+    case "CAF":
+      return tokens.surfaceSand;
+    case "MDPH":
+      return tokens.surfaceLavender;
+    case "MUTUELLE":
+      return tokens.surfaceBlush;
+    case "SANTÉ":
+      return tokens.surfaceSage;
+    default:
+      return tokens.surface;
+  }
+}
+
+/**
+ * Compact pastel aura for the desktop preview card. All ids are namespaced
+ * `homePreviewAura*` so they never collide with the ScoreBadge aurora ids.
+ * Opacity is capped at 0.38 and decorative strokes stay at 0.08 so worst-case
+ * contrast for `#151918` text remains above 7:1 (AAA).
+ */
+function PreviewAura({ ink }: { ink: string }): JSX.Element {
+  return (
+    <Svg
+      style={StyleSheet.absoluteFill}
+      viewBox="0 0 360 260"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    >
+      <Defs>
+        <RadialGradient id="homePreviewAuraRose" cx="18%" cy="12%" r="52%">
+          <Stop offset="0" stopColor="#F776BA" stopOpacity={0.32} />
+          <Stop offset="1" stopColor="#F776BA" stopOpacity={0} />
+        </RadialGradient>
+        <RadialGradient id="homePreviewAuraPeach" cx="82%" cy="22%" r="48%">
+          <Stop offset="0" stopColor="#FDBE94" stopOpacity={0.34} />
+          <Stop offset="1" stopColor="#FDBE94" stopOpacity={0} />
+        </RadialGradient>
+        <RadialGradient id="homePreviewAuraLavender" cx="24%" cy="82%" r="50%">
+          <Stop offset="0" stopColor="#8F7CF0" stopOpacity={0.3} />
+          <Stop offset="1" stopColor="#8F7CF0" stopOpacity={0} />
+        </RadialGradient>
+        <RadialGradient id="homePreviewAuraMint" cx="84%" cy="86%" r="48%">
+          <Stop offset="0" stopColor="#A8E6CF" stopOpacity={0.34} />
+          <Stop offset="1" stopColor="#A8E6CF" stopOpacity={0} />
+        </RadialGradient>
+        <Pattern
+          id="homePreviewAuraCrosshair"
+          width="22"
+          height="22"
+          patternUnits="userSpaceOnUse"
+        >
+          <Path
+            d="M11 8V14M8 11H14"
+            stroke={ink}
+            strokeOpacity={0.08}
+            strokeWidth={1}
+            strokeLinecap="round"
+          />
+        </Pattern>
+      </Defs>
+
+      <Rect x="0" y="0" width="360" height="260" fill="url(#homePreviewAuraRose)" />
+      <Rect x="0" y="0" width="360" height="260" fill="url(#homePreviewAuraPeach)" />
+      <Rect x="0" y="0" width="360" height="260" fill="url(#homePreviewAuraLavender)" />
+      <Rect x="0" y="0" width="360" height="260" fill="url(#homePreviewAuraMint)" />
+      <Rect
+        x="0"
+        y="0"
+        width="360"
+        height="260"
+        fill="url(#homePreviewAuraCrosshair)"
+      />
+      <Path
+        d="M-12 206 C 64 154, 138 224, 222 174 S 320 120, 372 154"
+        fill="none"
+        stroke={ink}
+        strokeOpacity={0.08}
+        strokeWidth={1}
+        strokeDasharray="1 6"
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
+/** Compact 100/100 gauge echoed from the ScoreBadge language. */
+function PreviewScoreRing({
+  tokens,
+  color,
+}: {
+  tokens: ThemeTokens;
+  color: string;
+}): JSX.Element {
+  return (
+    <Svg
+      width={PREVIEW_RING_SIZE}
+      height={PREVIEW_RING_SIZE}
+      viewBox={`0 0 ${PREVIEW_RING_SIZE} ${PREVIEW_RING_SIZE}`}
+      fill="none"
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    >
+      <Circle
+        cx={PREVIEW_RING_SIZE / 2}
+        cy={PREVIEW_RING_SIZE / 2}
+        r={PREVIEW_RING_RADIUS}
+        fill="none"
+        stroke={tokens.border}
+        strokeWidth={PREVIEW_RING_STROKE}
+      />
+      <Circle
+        cx={PREVIEW_RING_SIZE / 2}
+        cy={PREVIEW_RING_SIZE / 2}
+        r={PREVIEW_RING_RADIUS}
+        fill="none"
+        stroke={color}
+        strokeWidth={PREVIEW_RING_STROKE}
+        strokeLinecap="round"
+        strokeDasharray={[
+          PREVIEW_RING_CIRCUMFERENCE,
+          PREVIEW_RING_CIRCUMFERENCE,
+        ]}
+        strokeDashoffset={0}
+        transform={`rotate(-90 ${PREVIEW_RING_SIZE / 2} ${PREVIEW_RING_SIZE / 2})`}
+      />
+    </Svg>
+  );
+}
+
 export function HomeScreen({
   prefs,
   apiMode,
@@ -163,6 +362,8 @@ export function HomeScreen({
   onOpenAccessibility,
 }: HomeScreenProps): JSX.Element {
   const tokens = getThemeTokens(prefs);
+  const { width } = useWindowDimensions();
+  const isDesktop = width >= DESKTOP_BREAKPOINT;
   const busyRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [busyLabel, setBusyLabel] = useState("");
@@ -174,6 +375,17 @@ export function HomeScreen({
 
   const isLive = apiOnline === true && apiMode === "live";
   const secondaryBasis = prefs.textScale === "xlarge" ? 240 : 150;
+  const contentMaxWidth = isDesktop ? DESKTOP_MAX_WIDTH : MOBILE_MAX_WIDTH;
+  const previewSample = SAMPLE_LETTERS[0];
+  const previewInk = tokens.auraEnabled ? "#151918" : tokens.text;
+  // Darker secondary ink over the pastel aura: keeps >= 7:1 AAA even in the
+  // worst case where all four translucent gradients overlap.
+  const previewMuted = tokens.auraEnabled ? "#2B302F" : tokens.muted;
+  const monoEyebrowSize = Math.max(12, tokens.smallFontSize - 2);
+  const monoSmallSize = Math.max(12, tokens.smallFontSize - 1);
+  const heroTitleSize = tokens.headingFontSize + (isDesktop ? 16 : 6);
+  const previewTitleSize = Math.max(20, tokens.headingFontSize + 2);
+  const statusSize = Math.max(12, tokens.smallFontSize - 2);
 
   const loaderSteps = [
     "Lecture du courrier",
@@ -371,44 +583,441 @@ export function HomeScreen({
     void runTranslation({ sampleId }, `Exemple : ${label}`);
   }
 
+  const feedback = (
+    <>
+      {error !== null ? (
+        <View
+          style={[
+            styles.errorCard,
+            getCardShadow(tokens),
+            {
+              backgroundColor: tokens.dangerBg,
+              borderColor: tokens.dangerText,
+              borderWidth: tokens.borderWidth,
+            },
+          ]}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="assertive"
+        >
+          <View style={styles.errorRow}>
+            <DecorativeIcon
+              name="alert-circle"
+              size={20}
+              color={tokens.dangerText}
+            />
+            <Text
+              style={{
+                color: tokens.dangerText,
+                flexShrink: 1,
+                fontFamily: tokens.fonts.bodySemiBold,
+                fontSize: tokens.baseFontSize,
+                letterSpacing: tokens.letterSpacing,
+                lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
+                textAlign: "left",
+              }}
+            >
+              {error}
+            </Text>
+          </View>
+
+          <PressableScale
+            haptic="selection"
+            accessibilityLabel="Fermer le message d'erreur"
+            onPress={() => setError(null)}
+            style={[
+              styles.errorDismiss,
+              {
+                borderColor: tokens.dangerText,
+                borderWidth: tokens.borderWidth,
+              },
+            ]}
+            contentStyle={styles.errorDismissContent}
+          >
+            <Text
+              style={{
+                color: tokens.dangerText,
+                fontFamily: tokens.fonts.bodyBold,
+                fontSize: tokens.smallFontSize,
+                letterSpacing: tokens.letterSpacing,
+                lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+              }}
+            >
+              Fermer
+            </Text>
+          </PressableScale>
+        </View>
+      ) : null}
+
+      {busy ? (
+        <TranslationLoader
+          steps={loaderSteps}
+          stepIndex={stepIndex}
+          busyLabel={busyLabel}
+          prefs={prefs}
+        />
+      ) : null}
+    </>
+  );
+
+  const actions = (
+    <View style={styles.actionDeck}>
+      <LucisPillButton
+        variant="primary"
+        label="Prendre en photo"
+        subtitle="Appareil photo"
+        icon="camera-outline"
+        prefs={prefs}
+        disabled={busy}
+        haptic="light"
+        onPress={() => {
+          void handleCamera();
+        }}
+        accessibilityLabel="Prendre en photo"
+        accessibilityHint="Photographie un courrier avec l'appareil photo"
+        accessibilityState={{ disabled: busy }}
+      />
+
+      <View style={styles.secondaryRow}>
+        <LucisPillButton
+          variant="secondary"
+          label="Importer PDF / Image"
+          icon="document-text-outline"
+          prefs={prefs}
+          disabled={busy}
+          onPress={() => {
+            void handleDocument();
+          }}
+          accessibilityLabel="Importer PDF / Image"
+          accessibilityHint="Choisit un fichier PDF ou une image dans vos documents"
+          accessibilityState={{ disabled: busy }}
+          style={{ flexGrow: 1, flexBasis: secondaryBasis }}
+        />
+        <LucisPillButton
+          variant="secondary"
+          label="Coller un texte"
+          icon="clipboard-outline"
+          prefs={prefs}
+          disabled={busy}
+          onPress={() => setPasteVisible(true)}
+          accessibilityLabel="Coller un texte"
+          accessibilityHint="Ouvre une zone pour coller le texte du courrier"
+          accessibilityState={{ disabled: busy }}
+          style={{ flexGrow: 1, flexBasis: secondaryBasis }}
+        />
+      </View>
+
+      {Platform.OS === "web" ? (
+        <Text
+          style={[
+            styles.hint,
+            {
+              color: tokens.muted,
+              fontFamily: tokens.fonts.body,
+              fontSize: tokens.smallFontSize,
+              letterSpacing: tokens.letterSpacing,
+              lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+            },
+          ]}
+        >
+          Sur ordinateur, « Prendre en photo » ouvre le sélecteur d'images du
+          navigateur.
+        </Text>
+      ) : null}
+
+      {apiOnline === false ? (
+        <Text
+          style={[
+            styles.hint,
+            {
+              color: tokens.warnText,
+              fontFamily: tokens.fonts.body,
+              fontSize: tokens.smallFontSize,
+              letterSpacing: tokens.letterSpacing,
+              lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+            },
+          ]}
+        >
+          L'API FALC n'est pas joignable. Les 4 exemples fonctionnent hors ligne
+          ; vos documents personnels nécessitent l'API.
+        </Text>
+      ) : null}
+    </View>
+  );
+
+  const previewCard =
+    previewSample !== undefined ? (
+      <PressableScale
+        haptic="light"
+        scaleValue={0.985}
+        accessibilityLabel={`Aperçu de l'exemple ${previewSample.label} : ${previewSample.demoDocument.title}, ${previewSample.demoDocument.sender}. Score 100 sur 100, Conforme.`}
+        accessibilityHint="Ouvre cet exemple traduit en FALC"
+        accessibilityState={{ disabled: busy }}
+        disabled={busy}
+        onPress={() => handleSample(previewSample.id, previewSample.label)}
+        style={[
+          styles.previewCard,
+          getPillShadow(tokens),
+          {
+            backgroundColor: tokens.auraEnabled ? "#FFFFFF" : tokens.surface,
+            borderColor: tokens.controlBorder,
+            borderWidth: tokens.borderWidth,
+            opacity: busy ? 0.55 : 1,
+          },
+        ]}
+        contentStyle={styles.previewContent}
+      >
+        <View style={styles.previewInner}>
+          {tokens.auraEnabled ? <PreviewAura ink={previewInk} /> : null}
+
+          <View style={styles.previewTopRow}>
+            <Text
+              style={{
+                color: previewMuted,
+                flexShrink: 1,
+                fontFamily: tokens.fonts.monoMedium,
+                fontSize: Math.max(12, tokens.smallFontSize - 3),
+                letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 1.1,
+                lineHeight: lineHeightFor(
+                  Math.max(12, tokens.smallFontSize - 3),
+                  tokens,
+                ),
+                textAlign: "left",
+                textTransform: "uppercase",
+              }}
+            >
+              Aperçu FALC · Exemple
+            </Text>
+            <View
+              style={[
+                styles.previewStatusPill,
+                {
+                  backgroundColor: tokens.successBg,
+                  borderColor: tokens.successText,
+                  borderWidth: tokens.borderWidth,
+                },
+              ]}
+            >
+              <Ionicons
+                name="shield-checkmark"
+                size={14}
+                color={tokens.successText}
+                accessible={false}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              />
+              <Text
+                style={{
+                  color: tokens.successText,
+                  fontFamily: tokens.fonts.bodySemiBold,
+                  fontSize: statusSize,
+                  letterSpacing: tokens.letterSpacing,
+                  lineHeight: lineHeightFor(statusSize, tokens),
+                  textAlign: "left",
+                }}
+              >
+                Conforme
+              </Text>
+            </View>
+          </View>
+
+          <Text
+            style={{
+              color: previewInk,
+              fontFamily: tokens.fonts.display,
+              fontSize: previewTitleSize,
+              letterSpacing: headingTracking(previewTitleSize, tokens),
+              lineHeight: headingLineHeightFor(previewTitleSize, tokens),
+              textAlign: "left",
+            }}
+          >
+            {previewSample.demoDocument.title}
+          </Text>
+
+          <Text
+            style={{
+              color: previewMuted,
+              fontFamily: tokens.fonts.bodyMedium,
+              fontSize: tokens.smallFontSize,
+              letterSpacing: tokens.letterSpacing,
+              lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+              textAlign: "left",
+            }}
+          >
+            {previewSample.demoDocument.sender}
+          </Text>
+
+          <View
+            style={[
+              styles.previewScoreRow,
+              {
+                backgroundColor: tokens.auraEnabled
+                  ? "rgba(255,255,255,0.82)"
+                  : tokens.surfaceMuted,
+                borderColor: tokens.border,
+                borderWidth: tokens.borderWidth,
+              },
+            ]}
+          >
+            <PreviewScoreRing tokens={tokens} color={tokens.successText} />
+            <View style={styles.previewScoreText}>
+              <Text
+                style={{
+                  color: previewInk,
+                  fontFamily: tokens.fonts.bodyBold,
+                  fontSize: tokens.headingFontSize,
+                  fontVariant: ["tabular-nums"],
+                  letterSpacing: headingTracking(tokens.headingFontSize, tokens),
+                  lineHeight: headingLineHeightFor(
+                    tokens.headingFontSize,
+                    tokens,
+                  ),
+                  textAlign: "left",
+                }}
+              >
+                100/100
+              </Text>
+              <Text
+                style={{
+                  color: previewMuted,
+                  fontFamily: tokens.fonts.mono,
+                  fontSize: monoEyebrowSize,
+                  letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.8,
+                  lineHeight: lineHeightFor(monoEyebrowSize, tokens),
+                  textAlign: "left",
+                  textTransform: "uppercase",
+                }}
+              >
+                Score FALC · Conforme
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.previewChecklist}>
+            {previewSample.demoDocument.actions
+              .slice(0, 2)
+              .map((action, index) => (
+                <View
+                  key={action.id}
+                  style={[
+                    styles.previewCheckRow,
+                    {
+                      backgroundColor: tokens.auraEnabled
+                        ? "rgba(255,255,255,0.86)"
+                        : tokens.surface,
+                      borderColor: tokens.controlBorder,
+                      borderWidth: tokens.borderWidth,
+                    },
+                  ]}
+                >
+                  <View
+                    style={[
+                      styles.previewCheckCircle,
+                      {
+                        backgroundColor:
+                          index === 0 ? tokens.successText : tokens.surface,
+                        borderColor:
+                          index === 0
+                            ? tokens.successText
+                            : tokens.controlBorder,
+                        borderWidth: tokens.borderWidth,
+                      },
+                    ]}
+                  >
+                    {index === 0 ? (
+                      <Ionicons
+                        name="checkmark"
+                        size={13}
+                        color={tokens.auraEnabled ? "#FFFFFF" : tokens.primaryText}
+                        accessible={false}
+                        accessibilityElementsHidden
+                        importantForAccessibility="no"
+                      />
+                    ) : null}
+                  </View>
+                  <Text
+                    style={{
+                      color: previewInk,
+                      flex: 1,
+                      flexShrink: 1,
+                      fontFamily: tokens.fonts.bodyMedium,
+                      fontSize: Math.max(12, tokens.smallFontSize - 1),
+                      letterSpacing: tokens.letterSpacing,
+                      lineHeight: lineHeightFor(
+                        Math.max(12, tokens.smallFontSize - 1),
+                        tokens,
+                      ),
+                      textAlign: "left",
+                    }}
+                  >
+                    {action.label}
+                  </Text>
+                </View>
+              ))}
+          </View>
+
+          <View style={styles.previewFooter}>
+            <Text
+              style={{
+                color: previewMuted,
+                flexShrink: 1,
+                fontFamily: tokens.fonts.monoMedium,
+                fontSize: statusSize,
+                letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.6,
+                lineHeight: lineHeightFor(statusSize, tokens),
+                textAlign: "left",
+              }}
+            >
+              Appuyez pour essayer cet exemple
+            </Text>
+            <View
+              style={[
+                styles.previewArrowBadge,
+                {
+                  backgroundColor: tokens.surface,
+                  borderColor: tokens.controlBorder,
+                  borderWidth: tokens.borderWidth,
+                },
+              ]}
+            >
+              <Ionicons
+                name="arrow-up"
+                size={15}
+                color={previewInk}
+                style={styles.arrowUpRight}
+                accessible={false}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              />
+            </View>
+          </View>
+        </View>
+      </PressableScale>
+    ) : null;
+
   return (
     <>
       <ScrollView
         style={[styles.screen, { backgroundColor: tokens.bg }]}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { maxWidth: contentMaxWidth }]}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.headerBar}>
-          <View style={styles.brandRow}>
-            <Text
-              accessibilityRole="header"
-              style={[
-                styles.brand,
-                {
-                  color: tokens.primary,
-                  fontSize: tokens.headingFontSize + 2,
-                  letterSpacing: headingTracking(
-                    tokens.headingFontSize + 2,
-                    tokens,
-                  ),
-                  lineHeight: headingLineHeightFor(
-                    tokens.headingFontSize + 2,
-                    tokens,
-                  ),
-                },
-              ]}
-            >
-              FALC
-            </Text>
-            <View
-              style={[styles.brandDot, { backgroundColor: tokens.primary }]}
-            />
-          </View>
+        <View
+          style={[
+            styles.headerPill,
+            getPillShadow(tokens),
+            {
+              backgroundColor: tokens.surface,
+              borderColor: tokens.border,
+              borderWidth: tokens.borderWidth,
+            },
+          ]}
+        >
+          <FalcLogo prefs={prefs} size="sm" />
 
           <View style={styles.headerActions}>
             <View
               style={[
-                styles.modeBadge,
+                styles.statusPill,
                 {
                   backgroundColor: isLive ? tokens.successBg : tokens.warnBg,
                   borderColor: isLive ? tokens.successText : tokens.warnText,
@@ -429,10 +1038,12 @@ export function HomeScreen({
               <Text
                 style={{
                   color: isLive ? tokens.successText : tokens.warnText,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
+                  fontFamily: tokens.fonts.monoMedium,
+                  fontSize: statusSize,
+                  letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.6,
+                  lineHeight: lineHeightFor(statusSize, tokens),
                   textAlign: "left",
+                  textTransform: "uppercase",
                 }}
               >
                 {isLive ? "Live Mistral" : "Mode démo"}
@@ -446,292 +1057,105 @@ export function HomeScreen({
           </View>
         </View>
 
-        <View style={styles.hero}>
-          <Text
-            accessibilityRole="header"
-            style={[
-              styles.heroTitle,
-              {
-                color: tokens.text,
-                fontSize: tokens.headingFontSize + 6,
-                letterSpacing: headingTracking(
-                  tokens.headingFontSize + 6,
-                  tokens,
-                ),
-                lineHeight: headingLineHeightFor(
-                  tokens.headingFontSize + 6,
-                  tokens,
-                ),
-              },
-            ]}
-          >
-            Comprenez vos courriers simplement.
-          </Text>
-
-          <View style={styles.privacyLine}>
-            <DecorativeIcon
-              name="lock-closed-outline"
-              size={15}
-              color={tokens.successText}
-            />
+        <View style={isDesktop ? styles.heroRowDesktop : styles.heroColumn}>
+          <View style={isDesktop ? styles.heroLeftDesktop : styles.heroLeftMobile}>
             <Text
+              accessibilityRole="header"
               style={{
-                color: tokens.muted,
-                flexShrink: 1,
-                fontSize: tokens.smallFontSize,
-                letterSpacing: tokens.letterSpacing,
-                lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                color: tokens.text,
+                fontFamily: tokens.fonts.display,
+                fontSize: heroTitleSize,
+                letterSpacing: headingTracking(heroTitleSize, tokens),
+                lineHeight: headingLineHeightFor(heroTitleSize, tokens),
                 textAlign: "left",
               }}
             >
-              Zéro donnée stockée — tout reste en mémoire.
+              Comprenez vos courriers simplement.
             </Text>
-          </View>
-        </View>
 
-        {/*
-          The action deck renders immediately: no entrance animation and no
-          stagger. On a 390x844 phone every primary action stays above the fold.
-        */}
-        <View style={styles.actionDeck}>
-          <PressableScale
-            haptic="light"
-            accessibilityLabel="Prendre en photo"
-            accessibilityHint="Photographie un courrier avec l'appareil photo"
-            accessibilityState={{ disabled: busy }}
-            disabled={busy}
-            onPress={() => {
-              void handleCamera();
-            }}
-            style={[
-              styles.primaryCta,
-              getCardShadow(tokens),
-              {
-                backgroundColor: tokens.primary,
-                opacity: busy ? 0.55 : 1,
-              },
-            ]}
-            contentStyle={styles.primaryCtaContent}
-          >
-            <View
-              style={[
-                styles.ctaIconBadge,
-                { backgroundColor: tokens.primaryText },
-              ]}
-            >
+            <View style={styles.lockLine}>
               <DecorativeIcon
-                name="camera-outline"
-                size={24}
-                color={tokens.primary}
+                name="lock-closed-outline"
+                size={15}
+                color={tokens.successText}
               />
-            </View>
-
-            <View style={styles.ctaTextBlock}>
               <Text
                 style={{
-                  color: tokens.primaryText,
-                  fontSize: tokens.baseFontSize + 2,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.baseFontSize + 2, tokens),
-                  textAlign: "left",
-                }}
-              >
-                Prendre en photo
-              </Text>
-              <Text
-                style={{
-                  color: tokens.primaryText,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "600",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-                  textAlign: "left",
-                }}
-              >
-                Appareil photo
-              </Text>
-            </View>
-          </PressableScale>
-
-          <View style={styles.secondaryRow}>
-            <PressableScale
-              haptic="light"
-              accessibilityLabel="Importer PDF / Image"
-              accessibilityHint="Choisit un fichier PDF ou une image dans vos documents"
-              accessibilityState={{ disabled: busy }}
-              disabled={busy}
-              onPress={() => {
-                void handleDocument();
-              }}
-              style={[
-                styles.secondaryAction,
-                getCardShadow(tokens),
-                {
-                  backgroundColor: tokens.surface,
-                  borderColor: tokens.controlBorder,
-                  borderWidth: tokens.borderWidth,
-                  flexBasis: secondaryBasis,
-                  opacity: busy ? 0.55 : 1,
-                },
-              ]}
-              contentStyle={styles.secondaryActionContent}
-            >
-              <DecorativeIcon
-                name="document-text-outline"
-                size={22}
-                color={tokens.primary}
-              />
-              <Text
-                style={[
-                  styles.secondaryLabel,
-                  {
-                    color: tokens.text,
-                    fontSize: tokens.baseFontSize,
-                    letterSpacing: tokens.letterSpacing,
-                    lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                  },
-                ]}
-              >
-                Importer PDF / Image
-              </Text>
-            </PressableScale>
-
-            <PressableScale
-              haptic="light"
-              accessibilityLabel="Coller un texte"
-              accessibilityHint="Ouvre une zone pour coller le texte du courrier"
-              accessibilityState={{ disabled: busy }}
-              disabled={busy}
-              onPress={() => setPasteVisible(true)}
-              style={[
-                styles.secondaryAction,
-                getCardShadow(tokens),
-                {
-                  backgroundColor: tokens.surface,
-                  borderColor: tokens.controlBorder,
-                  borderWidth: tokens.borderWidth,
-                  flexBasis: secondaryBasis,
-                  opacity: busy ? 0.55 : 1,
-                },
-              ]}
-              contentStyle={styles.secondaryActionContent}
-            >
-              <DecorativeIcon
-                name="clipboard-outline"
-                size={22}
-                color={tokens.primary}
-              />
-              <Text
-                style={[
-                  styles.secondaryLabel,
-                  {
-                    color: tokens.text,
-                    fontSize: tokens.baseFontSize,
-                    letterSpacing: tokens.letterSpacing,
-                    lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                  },
-                ]}
-              >
-                Coller un texte
-              </Text>
-            </PressableScale>
-          </View>
-
-          {Platform.OS === "web" ? (
-            <Text
-              style={[
-                styles.hint,
-                {
                   color: tokens.muted,
-                  fontSize: tokens.smallFontSize,
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-                },
-              ]}
-            >
-              Sur ordinateur, « Prendre en photo » ouvre le sélecteur d'images
-              du navigateur.
-            </Text>
-          ) : null}
+                  flexShrink: 1,
+                  fontFamily: tokens.fonts.monoMedium,
+                  fontSize: monoSmallSize,
+                  letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 1.1,
+                  lineHeight: lineHeightFor(monoSmallSize, tokens),
+                  textAlign: "left",
+                }}
+              >
+                ZÉRO DONNÉE STOCKÉE · EN MÉMOIRE
+              </Text>
+            </View>
 
-          {apiOnline === false ? (
-            <Text
-              style={[
-                styles.hint,
-                {
-                  color: tokens.warnText,
-                  fontSize: tokens.smallFontSize,
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-                },
-              ]}
-            >
-              L'API FALC n'est pas joignable. Les 4 exemples fonctionnent hors
-              ligne ; vos documents personnels nécessitent l'API.
-            </Text>
+            {actions}
+            {feedback}
+          </View>
+
+          {isDesktop && previewCard !== null ? (
+            <View style={styles.heroRightDesktop}>{previewCard}</View>
           ) : null}
         </View>
 
-        {error !== null ? (
+        {isDesktop ? (
           <View
             style={[
-              styles.errorCard,
-              getCardShadow(tokens),
+              styles.valueStrip,
               {
-                backgroundColor: tokens.dangerBg,
-                borderColor: tokens.dangerText,
-                borderWidth: tokens.borderWidth,
+                borderTopColor: tokens.border,
+                borderTopWidth: tokens.borderWidth,
               },
             ]}
-            accessibilityRole="alert"
-            accessibilityLiveRegion="assertive"
           >
-            <View style={styles.errorRow}>
-              <DecorativeIcon
-                name="alert-circle"
-                size={20}
-                color={tokens.dangerText}
-              />
-              <Text
-                style={{
-                  color: tokens.dangerText,
-                  flexShrink: 1,
-                  fontSize: tokens.baseFontSize,
-                  fontWeight: "700",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                  textAlign: "left",
-                }}
+            {VALUE_PROPS.map((item, index) => (
+              <View
+                key={item.title}
+                style={[
+                  styles.valueItem,
+                  index > 0
+                    ? {
+                        borderLeftColor: tokens.border,
+                        borderLeftWidth: tokens.borderWidth,
+                        paddingLeft: 20,
+                      }
+                    : null,
+                ]}
               >
-                {error}
-              </Text>
-            </View>
-
-            <PressableScale
-              haptic="selection"
-              accessibilityLabel="Fermer le message d'erreur"
-              onPress={() => setError(null)}
-              style={[
-                styles.errorDismiss,
-                {
-                  borderColor: tokens.dangerText,
-                  borderWidth: tokens.borderWidth,
-                },
-              ]}
-              contentStyle={styles.errorDismissContent}
-            >
-              <Text
-                style={{
-                  color: tokens.dangerText,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
-                }}
-              >
-                Fermer
-              </Text>
-            </PressableScale>
+                <Text
+                  style={{
+                    color: tokens.text,
+                    fontFamily: tokens.fonts.bodySemiBold,
+                    fontSize: tokens.baseFontSize,
+                    letterSpacing: tokens.letterSpacing,
+                    lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
+                    textAlign: "left",
+                  }}
+                >
+                  {item.title}
+                </Text>
+                <Text
+                  style={{
+                    color: tokens.muted,
+                    fontFamily: tokens.fonts.body,
+                    fontSize: Math.max(12, tokens.smallFontSize - 1),
+                    letterSpacing: tokens.letterSpacing,
+                    lineHeight: lineHeightFor(
+                      Math.max(12, tokens.smallFontSize - 1),
+                      tokens,
+                    ),
+                    textAlign: "left",
+                  }}
+                >
+                  {item.description}
+                </Text>
+              </View>
+            ))}
           </View>
         ) : null}
 
@@ -740,7 +1164,7 @@ export function HomeScreen({
             styles.airlockCard,
             getCardShadow(tokens),
             {
-              backgroundColor: tokens.surface,
+              backgroundColor: tokens.surfaceSand,
               borderColor: tokens.border,
               borderWidth: tokens.borderWidth,
             },
@@ -749,7 +1173,11 @@ export function HomeScreen({
           <View
             style={[
               styles.airlockIcon,
-              { backgroundColor: tokens.successBg },
+              {
+                backgroundColor: tokens.surface,
+                borderColor: tokens.border,
+                borderWidth: tokens.borderWidth,
+              },
             ]}
           >
             <DecorativeIcon
@@ -763,8 +1191,8 @@ export function HomeScreen({
             <Text
               style={{
                 color: tokens.text,
+                fontFamily: tokens.fonts.bodyBold,
                 fontSize: tokens.baseFontSize,
-                fontWeight: "800",
                 letterSpacing: tokens.letterSpacing,
                 lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
                 textAlign: "left",
@@ -775,6 +1203,7 @@ export function HomeScreen({
             <Text
               style={{
                 color: tokens.muted,
+                fontFamily: tokens.fonts.body,
                 fontSize: tokens.smallFontSize,
                 letterSpacing: tokens.letterSpacing,
                 lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
@@ -805,146 +1234,247 @@ export function HomeScreen({
           />
         </View>
 
-        {busy ? (
-          <TranslationLoader
-            steps={loaderSteps}
-            stepIndex={stepIndex}
-            busyLabel={busyLabel}
-            prefs={prefs}
-          />
-        ) : null}
-
         <View style={styles.section}>
           <Text
             accessibilityRole="header"
-            style={[
-              styles.sectionTitle,
-              {
-                color: tokens.text,
-                fontSize: tokens.headingFontSize,
-                letterSpacing: headingTracking(tokens.headingFontSize, tokens),
-                lineHeight: headingLineHeightFor(
-                  tokens.headingFontSize,
-                  tokens,
-                ),
-              },
-            ]}
+            style={{
+              color: tokens.text,
+              fontFamily: tokens.fonts.display,
+              fontSize: tokens.headingFontSize,
+              letterSpacing: headingTracking(tokens.headingFontSize, tokens),
+              lineHeight: headingLineHeightFor(tokens.headingFontSize, tokens),
+              textAlign: "left",
+            }}
           >
             Ou essayez un exemple
           </Text>
           <Text
-            style={[
-              styles.help,
-              {
-                color: tokens.muted,
-                fontSize: tokens.smallFontSize,
-                letterSpacing: tokens.letterSpacing,
-                lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-              },
-            ]}
+            style={{
+              color: tokens.muted,
+              fontFamily: tokens.fonts.body,
+              fontSize: tokens.smallFontSize,
+              letterSpacing: tokens.letterSpacing,
+              lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+              textAlign: "left",
+            }}
           >
             4 courriers français déjà prêts. Un seul appui, sans compte.
           </Text>
 
-          <View style={styles.sampleList}>
-            {SAMPLE_LETTERS.map((sample) => (
-              <PressableScale
-                key={sample.id}
-                haptic="light"
-                scaleValue={0.98}
-                accessibilityLabel={`Exemple : ${sample.label}. ${sample.description}`}
-                accessibilityHint="Traduit cet exemple en Facile À Lire et à Comprendre"
-                accessibilityState={{ disabled: busy }}
-                disabled={busy}
-                onPress={() => handleSample(sample.id, sample.label)}
-                style={[
-                  styles.sampleCard,
-                  getCardShadow(tokens),
-                  {
-                    backgroundColor: tokens.surface,
-                    borderColor: tokens.controlBorder,
-                    borderWidth: tokens.borderWidth,
-                    opacity: busy ? 0.55 : 1,
-                  },
-                ]}
-                contentStyle={styles.sampleContent}
-              >
-                <View style={styles.sampleBody}>
-                  <View
-                    style={[
-                      styles.categoryPill,
-                      { backgroundColor: tokens.primarySoft },
-                    ]}
-                  >
+          <View
+            style={[
+              styles.sampleList,
+              isDesktop ? styles.sampleListDesktop : null,
+            ]}
+          >
+            {SAMPLE_LETTERS.map((sample, index) => {
+              const pill = sampleCategoryPill(sample.category, sample.sender);
+              const tint = sampleCardTint(pill, tokens);
+              const number = String(index + 1).padStart(2, "0");
+
+              return (
+                <PressableScale
+                  key={sample.id}
+                  haptic="light"
+                  scaleValue={0.98}
+                  accessibilityLabel={`Exemple : ${sample.label}. ${sample.description}`}
+                  accessibilityHint="Traduit cet exemple en Facile À Lire et à Comprendre"
+                  accessibilityState={{ disabled: busy }}
+                  disabled={busy}
+                  onPress={() => handleSample(sample.id, sample.label)}
+                  style={[
+                    styles.sampleCard,
+                    isDesktop ? styles.sampleCardDesktop : null,
+                    getCardShadow(tokens),
+                    {
+                      backgroundColor: tint,
+                      borderColor: tokens.controlBorder,
+                      borderWidth: tokens.borderWidth,
+                      opacity: busy ? 0.55 : 1,
+                    },
+                  ]}
+                  contentStyle={styles.sampleContent}
+                >
+                  <View style={styles.sampleBody}>
                     <Text
                       style={{
-                        color: tokens.primary,
-                        fontSize: Math.max(12, tokens.smallFontSize - 1),
-                        fontWeight: "800",
-                        letterSpacing: Math.max(0.6, tokens.letterSpacing),
-                        lineHeight: lineHeightFor(
-                          Math.max(12, tokens.smallFontSize - 1),
-                          tokens,
-                        ),
+                        color: tokens.muted,
+                        fontFamily: tokens.fonts.monoMedium,
+                        fontSize: monoEyebrowSize,
+                        letterSpacing: tokens.isDysMode
+                          ? tokens.letterSpacing
+                          : 1.0,
+                        lineHeight: lineHeightFor(monoEyebrowSize, tokens),
+                        textAlign: "left",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {number} · {pill}
+                    </Text>
+
+                    <Text
+                      style={{
+                        color: tokens.text,
+                        fontFamily: tokens.fonts.bodyBold,
+                        fontSize: tokens.baseFontSize,
+                        letterSpacing: tokens.letterSpacing,
+                        lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
                         textAlign: "left",
                       }}
                     >
-                      {sampleCategoryPill(sample.category, sample.sender)}
+                      {sample.label}
+                    </Text>
+                    <Text
+                      style={{
+                        color: tokens.muted,
+                        fontFamily: tokens.fonts.bodyMedium,
+                        fontSize: tokens.smallFontSize,
+                        letterSpacing: tokens.letterSpacing,
+                        lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                        textAlign: "left",
+                      }}
+                    >
+                      {sample.sender}
+                    </Text>
+                    <Text
+                      style={{
+                        color: tokens.muted,
+                        fontFamily: tokens.fonts.body,
+                        fontSize: tokens.smallFontSize,
+                        letterSpacing: tokens.letterSpacing,
+                        lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                        textAlign: "left",
+                      }}
+                    >
+                      {sample.description}
                     </Text>
                   </View>
 
-                  <Text
-                    style={{
-                      color: tokens.text,
-                      fontSize: tokens.baseFontSize,
-                      fontWeight: "800",
-                      letterSpacing: tokens.letterSpacing,
-                      lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                      textAlign: "left",
-                    }}
+                  <View
+                    style={[
+                      styles.sampleArrow,
+                      {
+                        backgroundColor: tokens.surface,
+                        borderColor: tokens.controlBorder,
+                        borderWidth: tokens.borderWidth,
+                      },
+                    ]}
                   >
-                    {sample.label}
-                  </Text>
-                  <Text
-                    style={{
-                      color: tokens.muted,
-                      fontSize: tokens.smallFontSize,
-                      fontWeight: "600",
-                      letterSpacing: tokens.letterSpacing,
-                      lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-                      textAlign: "left",
-                    }}
-                  >
-                    {sample.sender}
-                  </Text>
-                  <Text
-                    style={{
-                      color: tokens.muted,
-                      fontSize: tokens.smallFontSize,
-                      letterSpacing: tokens.letterSpacing,
-                      lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-                      textAlign: "left",
-                    }}
-                  >
-                    {sample.description}
-                  </Text>
-                </View>
-
-                <DecorativeIcon
-                  name="chevron-forward"
-                  size={20}
-                  color={tokens.muted}
-                />
-              </PressableScale>
-            ))}
+                    <Ionicons
+                      name="arrow-up"
+                      size={16}
+                      color={tokens.text}
+                      style={styles.arrowUpRight}
+                      accessible={false}
+                      accessibilityElementsHidden
+                      importantForAccessibility="no"
+                    />
+                  </View>
+                </PressableScale>
+              );
+            })}
           </View>
         </View>
+
+        {isDesktop ? (
+          <View
+            style={[
+              styles.howBand,
+              {
+                backgroundColor: tokens.isHighContrast
+                  ? tokens.surface
+                  : "#151918",
+                borderColor: tokens.isHighContrast ? "#FFFFFF" : "transparent",
+                borderWidth: tokens.isHighContrast ? 2 : 0,
+              },
+            ]}
+          >
+            <Text
+              accessibilityRole="header"
+              style={{
+                color: "#F9F9F6",
+                fontFamily: tokens.fonts.display,
+                fontSize: tokens.headingFontSize + 6,
+                letterSpacing: headingTracking(tokens.headingFontSize + 6, tokens),
+                lineHeight: headingLineHeightFor(
+                  tokens.headingFontSize + 6,
+                  tokens,
+                ),
+                textAlign: "left",
+              }}
+            >
+              Comment FALC protège et simplifie.
+            </Text>
+
+            <View style={styles.howSteps}>
+              {HOW_STEPS.map((step, index) => (
+                <View
+                  key={step.number}
+                  style={[
+                    styles.howRow,
+                    index > 0
+                      ? {
+                          borderTopColor: tokens.isHighContrast
+                            ? "rgba(255,255,255,0.35)"
+                            : "rgba(255,255,255,0.14)",
+                          borderTopWidth: 1,
+                        }
+                      : null,
+                  ]}
+                >
+                  <Text
+                    style={{
+                      color: "#F9F9F6",
+                      fontFamily: tokens.fonts.monoMedium,
+                      fontSize: monoSmallSize,
+                      letterSpacing: tokens.isDysMode
+                        ? tokens.letterSpacing
+                        : 1.0,
+                      lineHeight: lineHeightFor(monoSmallSize, tokens),
+                      minWidth: 32,
+                      textAlign: "left",
+                    }}
+                  >
+                    {step.number}
+                  </Text>
+                  <View style={styles.howRowBody}>
+                    <Text
+                      style={{
+                        color: "#F9F9F6",
+                        fontFamily: tokens.fonts.bodyBold,
+                        fontSize: tokens.baseFontSize,
+                        letterSpacing: tokens.letterSpacing,
+                        lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
+                        textAlign: "left",
+                      }}
+                    >
+                      {step.title}
+                    </Text>
+                    <Text
+                      style={{
+                        color: "#E2E5E2",
+                        fontFamily: tokens.fonts.body,
+                        fontSize: tokens.smallFontSize,
+                        letterSpacing: tokens.letterSpacing,
+                        lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                        textAlign: "left",
+                      }}
+                    >
+                      {step.description}
+                    </Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
 
         <Text
           style={[
             styles.footer,
             {
               color: tokens.muted,
+              fontFamily: tokens.fonts.body,
               fontSize: tokens.smallFontSize,
               letterSpacing: tokens.letterSpacing,
               lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
@@ -978,6 +1508,7 @@ export function HomeScreen({
               borderColor: tokens.controlBorder,
               borderWidth: tokens.borderWidth,
               color: tokens.text,
+              fontFamily: tokens.fonts.body,
               // 17px minimum: below 16px iOS Safari zooms the whole page when
               // the field receives focus.
               fontSize: Math.max(tokens.baseFontSize, 17),
@@ -993,10 +1524,11 @@ export function HomeScreen({
         <Text
           style={{
             color: tokens.muted,
-            fontSize: tokens.smallFontSize,
+            fontFamily: tokens.fonts.mono,
+            fontSize: monoSmallSize,
             fontVariant: ["tabular-nums"],
-            letterSpacing: tokens.letterSpacing,
-            lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+            letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.4,
+            lineHeight: lineHeightFor(monoSmallSize, tokens),
             textAlign: "right",
           }}
         >
@@ -1004,63 +1536,32 @@ export function HomeScreen({
         </Text>
 
         <View style={styles.sheetActions}>
-          <PressableScale
+          <LucisPillButton
+            variant="secondary"
+            label="Annuler"
+            prefs={prefs}
             haptic="selection"
-            accessibilityLabel="Annuler"
             onPress={() => {
               setPasteVisible(false);
               setPastedText("");
             }}
-            style={[
-              styles.sheetButton,
-              {
-                backgroundColor: tokens.bg,
-                borderColor: tokens.controlBorder,
-                borderWidth: tokens.borderWidth,
-              },
-            ]}
-            contentStyle={styles.sheetButtonContent}
-          >
-            <Text
-              style={{
-                color: tokens.text,
-                fontSize: tokens.baseFontSize,
-                fontWeight: "800",
-                letterSpacing: tokens.letterSpacing,
-              }}
-            >
-              Annuler
-            </Text>
-          </PressableScale>
+            accessibilityLabel="Annuler"
+            style={styles.sheetButton}
+          />
 
-          <PressableScale
-            haptic="light"
-            accessibilityLabel="Traduire ce texte"
-            accessibilityState={{ disabled: pastedText.trim().length === 0 }}
+          <LucisPillButton
+            variant="primary"
+            label="Traduire ce texte"
+            prefs={prefs}
             disabled={pastedText.trim().length === 0}
+            haptic="light"
             onPress={handlePasteSubmit}
-            style={[
-              styles.sheetButton,
-              {
-                backgroundColor: tokens.primary,
-                borderColor: tokens.primary,
-                borderWidth: tokens.borderWidth,
-                opacity: pastedText.trim().length === 0 ? 0.5 : 1,
-              },
-            ]}
-            contentStyle={styles.sheetButtonContent}
-          >
-            <Text
-              style={{
-                color: tokens.primaryText,
-                fontSize: tokens.baseFontSize,
-                fontWeight: "800",
-                letterSpacing: tokens.letterSpacing,
-              }}
-            >
-              Traduire ce texte
-            </Text>
-          </PressableScale>
+            accessibilityLabel="Traduire ce texte"
+            accessibilityState={{
+              disabled: pastedText.trim().length === 0,
+            }}
+            style={styles.sheetButton}
+          />
         </View>
       </BottomSheet>
     </>
@@ -1074,32 +1575,20 @@ const styles = StyleSheet.create({
   content: {
     padding: 20,
     paddingBottom: 48,
-    gap: 22,
-    maxWidth: 860,
+    gap: 24,
     width: "100%",
     alignSelf: "center",
   },
-  headerBar: {
+  headerPill: {
+    minHeight: LARGE_TOUCH_TARGET,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 10,
-  },
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "flex-end",
-    gap: 6,
-  },
-  brand: {
-    fontWeight: "900",
-    textAlign: "left",
-  },
-  brandDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    marginBottom: 7,
   },
   headerActions: {
     flexDirection: "row",
@@ -1108,7 +1597,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     gap: 8,
   },
-  modeBadge: {
+  statusPill: {
     minHeight: 32,
     borderRadius: 999,
     paddingHorizontal: 10,
@@ -1122,75 +1611,45 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 3,
   },
-  hero: {
-    gap: 8,
-    maxWidth: 640,
-  },
-  heroTitle: {
-    fontWeight: "800",
-    textAlign: "left",
-  },
-  privacyLine: {
+  heroRowDesktop: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 32,
+  },
+  heroColumn: {
+    gap: 14,
+  },
+  heroLeftMobile: {
+    gap: 14,
+  },
+  heroLeftDesktop: {
+    flex: 1.15,
+    gap: 14,
+  },
+  heroRightDesktop: {
+    flex: 0.85,
+    flexShrink: 1,
+  },
+  lockLine: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 8,
   },
   actionDeck: {
     gap: 10,
-  },
-  primaryCta: {
-    minHeight: LARGE_TOUCH_TARGET,
-    borderRadius: 18,
-  },
-  primaryCtaContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-  },
-  ctaIconBadge: {
-    width: 46,
-    height: 46,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  ctaTextBlock: {
-    flex: 1,
-    flexShrink: 1,
-    gap: 2,
   },
   secondaryRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 10,
   },
-  secondaryAction: {
-    minHeight: LARGE_TOUCH_TARGET,
-    flexGrow: 1,
-    flexShrink: 1,
-    borderRadius: 16,
-  },
-  secondaryActionContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
-  secondaryLabel: {
-    flex: 1,
-    flexShrink: 1,
-    fontWeight: "700",
-    textAlign: "left",
-  },
   hint: {
-    textAlign: "left",
     fontStyle: "italic",
+    textAlign: "left",
   },
   errorCard: {
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 14,
     gap: 10,
   },
@@ -1201,65 +1660,175 @@ const styles = StyleSheet.create({
   },
   errorDismiss: {
     minHeight: MIN_TOUCH_TARGET,
-    borderRadius: 10,
+    borderRadius: 999,
     alignSelf: "flex-start",
     justifyContent: "center",
   },
   errorDismissContent: {
     paddingHorizontal: 14,
   },
+  previewCard: {
+    borderRadius: 26,
+  },
+  previewContent: {
+    padding: 0,
+    borderRadius: 26,
+    overflow: "hidden",
+  },
+  previewInner: {
+    borderRadius: 26,
+    overflow: "hidden",
+    padding: 20,
+    gap: 12,
+  },
+  previewTopRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  previewStatusPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  previewScoreRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  previewScoreText: {
+    flex: 1,
+    flexShrink: 1,
+    gap: 1,
+  },
+  previewChecklist: {
+    gap: 8,
+  },
+  previewCheckRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  previewCheckCircle: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  previewFooter: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+  },
+  previewArrowBadge: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  arrowUpRight: {
+    transform: [{ rotate: "45deg" }],
+  },
+  valueStrip: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    paddingTop: 18,
+  },
+  valueItem: {
+    flex: 1,
+    flexShrink: 1,
+    gap: 4,
+  },
   airlockCard: {
-    borderRadius: 18,
+    borderRadius: 20,
     padding: 16,
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 12,
   },
   airlockIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: "center",
     justifyContent: "center",
   },
   airlockBody: {
     flex: 1,
     flexShrink: 1,
-    gap: 3,
+    gap: 4,
   },
   section: {
-    gap: 10,
-  },
-  sectionTitle: {
-    fontWeight: "800",
-    textAlign: "left",
-  },
-  help: {
-    textAlign: "left",
+    gap: 12,
   },
   sampleList: {
-    gap: 10,
+    gap: 12,
+  },
+  sampleListDesktop: {
+    flexDirection: "row",
+    flexWrap: "wrap",
   },
   sampleCard: {
     minHeight: LARGE_TOUCH_TARGET,
-    borderRadius: 16,
+    borderRadius: 18,
+  },
+  sampleCardDesktop: {
+    flexBasis: "48%",
+    flexGrow: 1,
   },
   sampleContent: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    padding: 14,
+    gap: 12,
+    padding: 16,
   },
   sampleBody: {
     flex: 1,
     flexShrink: 1,
     gap: 4,
   },
-  categoryPill: {
-    alignSelf: "flex-start",
-    borderRadius: 999,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+  sampleArrow: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  howBand: {
+    borderRadius: 24,
+    padding: 26,
+    gap: 16,
+  },
+  howSteps: {
+    gap: 0,
+  },
+  howRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 12,
+    paddingVertical: 12,
+  },
+  howRowBody: {
+    flex: 1,
+    flexShrink: 1,
+    gap: 2,
   },
   footer: {
     textAlign: "left",
@@ -1267,7 +1836,7 @@ const styles = StyleSheet.create({
   },
   textArea: {
     minHeight: 180,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
     textAlign: "left",
   },
@@ -1277,17 +1846,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   sheetButton: {
-    minHeight: MIN_TOUCH_TARGET,
-    flexBasis: 140,
+    flexBasis: 150,
     flexGrow: 1,
-    flexShrink: 1,
-    borderRadius: 12,
-    justifyContent: "center",
-  },
-  sheetButtonContent: {
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 10,
   },
 });

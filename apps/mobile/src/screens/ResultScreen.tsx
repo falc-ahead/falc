@@ -1,7 +1,6 @@
 import type { ComponentProps, ComponentRef, JSX } from "react";
 import { useEffect, useRef, useState } from "react";
 import {
-  ActivityIndicator,
   Platform,
   ScrollView,
   StyleSheet,
@@ -30,6 +29,7 @@ import type {
 import { AccessibilityTrigger } from "../components/AccessibilityBar";
 import { ActionChecklist } from "../components/ActionChecklist";
 import { DecorativeIcon } from "../components/DecorativeIcon";
+import { LucisPillButton } from "../components/LucisPillButton";
 import { PressableScale } from "../components/PressableScale";
 import { ScoreBadge } from "../components/ScoreBadge";
 import {
@@ -40,6 +40,7 @@ import {
   LARGE_TOUCH_TARGET,
   MIN_TOUCH_TARGET,
   getCardShadow,
+  getPillShadow,
   getThemeTokens,
   headingLineHeightFor,
   headingTracking,
@@ -161,9 +162,13 @@ export function ResultScreen({
 
   const urgency = urgencyInfo(document.urgency, tokens);
   const titleSize = tokens.headingFontSize + 10;
+  const monoLabelSize = Math.max(12, tokens.smallFontSize - 1);
+  const monoEyebrowSize = Math.max(12, tokens.smallFontSize - 2);
+  const originalTextSize = Math.max(12, tokens.baseFontSize - 2);
 
   const bodyText: TextStyle = {
     color: tokens.text,
+    fontFamily: tokens.fonts.body,
     fontSize: tokens.baseFontSize,
     letterSpacing: tokens.letterSpacing,
     lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
@@ -171,6 +176,7 @@ export function ResultScreen({
   };
   const smallMuted: TextStyle = {
     color: tokens.muted,
+    fontFamily: tokens.fonts.body,
     fontSize: tokens.smallFontSize,
     letterSpacing: tokens.letterSpacing,
     lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
@@ -180,6 +186,14 @@ export function ResultScreen({
     backgroundColor: tokens.surface,
     borderColor: tokens.border,
     borderWidth: tokens.borderWidth,
+  };
+  const sectionHeadingStyle = {
+    color: tokens.text,
+    fontFamily: tokens.fonts.display,
+    fontSize: tokens.headingFontSize,
+    letterSpacing: headingTracking(tokens.headingFontSize, tokens),
+    lineHeight: headingLineHeightFor(tokens.headingFontSize, tokens),
+    textAlign: "left" as const,
   };
 
   const tabItems: SegmentedTabItem<TabKey>[] = TABS.map((item) => {
@@ -349,14 +363,7 @@ export function ResultScreen({
     return (
       <View style={styles.tabContent}>
         <View style={[styles.card, getCardShadow(tokens), cardStyle]}>
-          <Text
-            accessibilityRole="header"
-            style={[
-              styles.cardTitle,
-              bodyText,
-              { fontSize: tokens.headingFontSize },
-            ]}
-          >
+          <Text accessibilityRole="header" style={sectionHeadingStyle}>
             En résumé
           </Text>
           {document.summary.map((line, index) => (
@@ -374,12 +381,7 @@ export function ResultScreen({
             <View style={styles.sectionHeader}>
               <Text
                 accessibilityRole="header"
-                style={[
-                  styles.cardTitle,
-                  styles.sectionTitle,
-                  bodyText,
-                  { fontSize: tokens.headingFontSize },
-                ]}
+                style={[styles.sectionTitle, sectionHeadingStyle]}
               >
                 {section.icon.length > 0 ? `${section.icon} ` : ""}
                 {section.heading}
@@ -410,13 +412,10 @@ export function ResultScreen({
                     // Ink on paper: 17.03:1 in the light palette, 21.00:1 in
                     // high contrast (AAA).
                     color: tokens.text,
-                    fontSize: tokens.smallFontSize,
-                    fontWeight: "700",
-                    letterSpacing: tokens.letterSpacing,
-                    lineHeight: lineHeightFor(
-                      tokens.smallFontSize,
-                      tokens,
-                    ),
+                    fontFamily: tokens.fonts.monoMedium,
+                    fontSize: monoLabelSize,
+                    letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.5,
+                    lineHeight: lineHeightFor(monoLabelSize, tokens),
                     textAlign: "left",
                   }}
                 >
@@ -472,20 +471,53 @@ export function ResultScreen({
         <Text style={[styles.panelIntro, smallMuted]}>
           Les mots compliqués du courrier, expliqués simplement.
         </Text>
-        {document.glossary.map((entry, index) => (
-          <View
-            key={`glossary-${index}-${entry.term}`}
-            style={[styles.card, getCardShadow(tokens), cardStyle]}
-          >
-            <Text
-              accessibilityRole="header"
-              style={[styles.cardTitle, bodyText, styles.term]}
-            >
-              {entry.term}
-            </Text>
-            <Text style={bodyText}>{entry.simpleExplanation}</Text>
-          </View>
-        ))}
+
+        <View style={[styles.glossaryCard, getCardShadow(tokens), cardStyle]}>
+          {document.glossary.map((entry, index) => {
+            const number = String(index + 1).padStart(2, "0");
+            const isLast = index === document.glossary.length - 1;
+
+            return (
+              <View
+                key={`glossary-${index}-${entry.term}`}
+                style={[
+                  styles.glossaryRow,
+                  isLast
+                    ? null
+                    : {
+                        borderBottomColor: tokens.border,
+                        borderBottomWidth: tokens.borderWidth,
+                      },
+                ]}
+              >
+                <Text
+                  style={{
+                    color: tokens.muted,
+                    fontFamily: tokens.fonts.monoMedium,
+                    fontSize: monoEyebrowSize,
+                    letterSpacing: tokens.isDysMode
+                      ? tokens.letterSpacing
+                      : 0.8,
+                    lineHeight: lineHeightFor(monoEyebrowSize, tokens),
+                    minWidth: 26,
+                    textAlign: "left",
+                  }}
+                >
+                  {number}
+                </Text>
+
+                <View style={styles.glossaryBody}>
+                  <Text accessibilityRole="header" style={sectionHeadingStyle}>
+                    {entry.term}
+                  </Text>
+                  <Text style={[styles.glossaryExplanation, bodyText]}>
+                    {entry.simpleExplanation}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
       </View>
     );
   }
@@ -493,13 +525,48 @@ export function ResultScreen({
   function renderOriginal(): JSX.Element {
     return (
       <View style={styles.tabContent}>
-        <View style={[styles.card, getCardShadow(tokens), cardStyle]}>
-          <Text style={[styles.panelIntro, smallMuted]}>
+        <View
+          style={[
+            styles.originalCard,
+            getCardShadow(tokens),
+            {
+              backgroundColor: tokens.surfaceSand,
+              borderColor: tokens.border,
+              borderWidth: tokens.borderWidth,
+            },
+          ]}
+        >
+          <Text
+            style={{
+              color: tokens.muted,
+              fontFamily: tokens.fonts.monoMedium,
+              fontSize: monoEyebrowSize,
+              letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 1.1,
+              lineHeight: lineHeightFor(monoEyebrowSize, tokens),
+              textAlign: "left",
+              textTransform: "uppercase",
+            }}
+          >
+            Texte original · pour comparer
+          </Text>
+
+          <Text
+            selectable
+            style={{
+              color: tokens.text,
+              fontFamily: tokens.fonts.mono,
+              fontSize: originalTextSize,
+              letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0,
+              lineHeight: lineHeightFor(originalTextSize, tokens),
+              textAlign: "left",
+            }}
+          >
+            {result.sourceText}
+          </Text>
+
+          <Text style={smallMuted}>
             Texte du courrier original, pour comparer. Il n'est jamais
             enregistré.
-          </Text>
-          <Text selectable style={[styles.originalText, smallMuted]}>
-            {result.sourceText}
           </Text>
         </View>
       </View>
@@ -525,7 +592,17 @@ export function ResultScreen({
       style={[styles.screen, { backgroundColor: tokens.bg }]}
       contentContainerStyle={styles.content}
     >
-      <View style={styles.topBar}>
+      <View
+        style={[
+          styles.topBarPill,
+          getPillShadow(tokens),
+          {
+            backgroundColor: tokens.surface,
+            borderColor: tokens.border,
+            borderWidth: tokens.borderWidth,
+          },
+        ]}
+      >
         <PressableScale
           haptic="light"
           accessibilityLabel="Nouveau courrier"
@@ -534,28 +611,24 @@ export function ResultScreen({
           style={[
             styles.backPill,
             {
-              backgroundColor: tokens.surface,
+              backgroundColor: tokens.bg,
               borderColor: tokens.controlBorder,
               borderWidth: tokens.borderWidth,
             },
           ]}
           contentStyle={styles.backPillContent}
         >
-          <DecorativeIcon
-            name="arrow-back"
-            size={16}
-            color={tokens.primary}
-          />
           <Text
             style={{
               color: tokens.text,
+              fontFamily: tokens.fonts.bodySemiBold,
               fontSize: tokens.smallFontSize,
-              fontWeight: "800",
               letterSpacing: tokens.letterSpacing,
               lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+              textAlign: "left",
             }}
           >
-            Nouveau
+            ← Nouveau
           </Text>
         </PressableScale>
 
@@ -583,10 +656,10 @@ export function ResultScreen({
               <Text
                 style={{
                   color: urgency.text,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                  fontFamily: tokens.fonts.monoMedium,
+                  fontSize: monoEyebrowSize,
+                  letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.6,
+                  lineHeight: lineHeightFor(monoEyebrowSize, tokens),
                   textAlign: "left",
                 }}
               >
@@ -612,10 +685,10 @@ export function ResultScreen({
               <Text
                 style={{
                   color: tokens.successText,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                  fontFamily: tokens.fonts.monoMedium,
+                  fontSize: monoEyebrowSize,
+                  letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.6,
+                  lineHeight: lineHeightFor(monoEyebrowSize, tokens),
                   textAlign: "left",
                 }}
               >
@@ -626,19 +699,29 @@ export function ResultScreen({
 
           <Text
             accessibilityRole="header"
-            style={[
-              styles.title,
-              {
-                color: tokens.text,
-                fontSize: titleSize,
-                letterSpacing: headingTracking(titleSize, tokens),
-                lineHeight: headingLineHeightFor(titleSize, tokens),
-              },
-            ]}
+            style={{
+              color: tokens.text,
+              fontFamily: tokens.fonts.display,
+              fontSize: titleSize,
+              letterSpacing: headingTracking(titleSize, tokens),
+              lineHeight: headingLineHeightFor(titleSize, tokens),
+              textAlign: "left",
+            }}
           >
             {document.title}
           </Text>
-          <Text style={[styles.sender, bodyText]}>{document.sender}</Text>
+          <Text
+            style={{
+              color: tokens.muted,
+              fontFamily: tokens.fonts.bodyMedium,
+              fontSize: tokens.baseFontSize,
+              letterSpacing: tokens.letterSpacing,
+              lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
+              textAlign: "left",
+            }}
+          >
+            {document.sender}
+          </Text>
         </View>
 
         <ScoreBadge result={result} prefs={prefs} />
@@ -647,43 +730,20 @@ export function ResultScreen({
       <Animated.View style={[styles.supportContainer, supportStyle]}>
         <View style={styles.audioBlock}>
           <View style={styles.audioRow}>
-            <PressableScale
+            <LucisPillButton
+              variant="primary"
+              tone={speaking ? "warn" : "default"}
+              label={speaking ? "Arrêter la lecture" : "Tout écouter"}
+              icon={speaking ? "stop" : "volume-high-outline"}
+              prefs={prefs}
               haptic="light"
+              onPress={handleListenToggle}
               accessibilityLabel={
                 speaking ? "Arrêter la lecture vocale" : "Tout écouter"
               }
               accessibilityHint="Lit le courrier à voix haute en français"
-              onPress={handleListenToggle}
-              style={[
-                styles.listenButton,
-                getCardShadow(tokens),
-                {
-                  backgroundColor: speaking ? tokens.warnBg : tokens.primary,
-                  borderColor: speaking ? tokens.warnText : tokens.primary,
-                  borderWidth: tokens.borderWidth,
-                },
-              ]}
-              contentStyle={styles.listenContent}
-            >
-              <DecorativeIcon
-                name={speaking ? "stop-circle" : "volume-high"}
-                size={22}
-                color={speaking ? tokens.warnText : tokens.primaryText}
-              />
-              <Text
-                style={{
-                  color: speaking ? tokens.warnText : tokens.primaryText,
-                  flexShrink: 1,
-                  fontSize: tokens.baseFontSize,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                  textAlign: "left",
-                }}
-              >
-                {speaking ? "Arrêter la lecture" : "Tout écouter"}
-              </Text>
-            </PressableScale>
+              style={styles.listenButton}
+            />
 
             <PressableScale
               haptic="selection"
@@ -713,10 +773,10 @@ export function ResultScreen({
                 style={{
                   color: tokens.text,
                   flexShrink: 1,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "700",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
+                  fontFamily: tokens.fonts.monoMedium,
+                  fontSize: monoLabelSize,
+                  letterSpacing: tokens.isDysMode ? tokens.letterSpacing : 0.4,
+                  lineHeight: lineHeightFor(monoLabelSize, tokens),
                   textAlign: "left",
                 }}
               >
@@ -770,8 +830,8 @@ export function ResultScreen({
                 style={{
                   color: tokens.dangerText,
                   flexShrink: 1,
+                  fontFamily: tokens.fonts.bodySemiBold,
                   fontSize: tokens.baseFontSize,
-                  fontWeight: "700",
                   letterSpacing: tokens.letterSpacing,
                   lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
                   textAlign: "left",
@@ -796,9 +856,10 @@ export function ResultScreen({
               <Text
                 style={{
                   color: tokens.dangerText,
+                  fontFamily: tokens.fonts.bodyBold,
                   fontSize: tokens.smallFontSize,
-                  fontWeight: "800",
                   letterSpacing: tokens.letterSpacing,
+                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
                 }}
               >
                 Fermer
@@ -808,100 +869,40 @@ export function ResultScreen({
         ) : null}
 
         <View style={styles.finalActions}>
-          <PressableScale
-            haptic="light"
-            accessibilityLabel="Exporter en PDF imprimable"
-            accessibilityState={{ disabled: exporting, busy: exporting }}
+          <LucisPillButton
+            variant="primary"
+            label={exporting ? "Préparation du PDF…" : "Exporter en PDF"}
+            subtitle={
+              exporting ? "Un instant…" : "Imprimable et partageable"
+            }
+            loading={exporting}
+            icon={Platform.OS === "web" ? "share-outline" : "print-outline"}
+            prefs={prefs}
             disabled={exporting}
+            haptic="light"
             onPress={() => {
               void handleExport();
             }}
-            style={[
-              styles.primaryButton,
-              getCardShadow(tokens),
-              {
-                backgroundColor: tokens.primary,
-                borderColor: tokens.primary,
-                borderWidth: tokens.borderWidth,
-                opacity: exporting ? 0.6 : 1,
-              },
-            ]}
-            contentStyle={styles.primaryButtonContent}
-          >
-            {exporting ? (
-              <ActivityIndicator color={tokens.primaryText} size="small" />
-            ) : (
-              <DecorativeIcon
-                name={
-                  Platform.OS === "web" ? "share-outline" : "print-outline"
-                }
-                size={20}
-                color={tokens.primaryText}
-              />
-            )}
-            <View style={styles.exportTextBlock}>
-              <Text
-                style={{
-                  color: tokens.primaryText,
-                  fontSize: tokens.baseFontSize,
-                  fontWeight: "800",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                  textAlign: "left",
-                }}
-              >
-                {exporting ? "Préparation du PDF…" : "Exporter en PDF"}
-              </Text>
-              <Text
-                style={{
-                  color: tokens.primaryText,
-                  fontSize: tokens.smallFontSize,
-                  fontWeight: "600",
-                  letterSpacing: tokens.letterSpacing,
-                  lineHeight: lineHeightFor(tokens.smallFontSize, tokens),
-                  textAlign: "left",
-                }}
-              >
-                {exporting ? "Un instant…" : "Imprimable et partageable"}
-              </Text>
-            </View>
-          </PressableScale>
+            accessibilityLabel="Exporter en PDF imprimable"
+            accessibilityState={{ disabled: exporting, busy: exporting }}
+          />
 
-          <PressableScale
+          <LucisPillButton
+            variant="secondary"
+            label="← Nouveau courrier"
+            prefs={prefs}
             haptic="selection"
+            onPress={handleBack}
             accessibilityLabel="Nouveau courrier"
             accessibilityHint="Revient à l'écran d'accueil pour un autre document"
-            onPress={handleBack}
-            style={[
-              styles.secondaryButton,
-              {
-                backgroundColor: tokens.surface,
-                borderColor: tokens.controlBorder,
-                borderWidth: tokens.borderWidth,
-              },
-            ]}
-            contentStyle={styles.secondaryContent}
-          >
-            <Text
-              style={{
-                color: tokens.text,
-                fontSize: tokens.baseFontSize,
-                fontWeight: "800",
-                letterSpacing: tokens.letterSpacing,
-                lineHeight: lineHeightFor(tokens.baseFontSize, tokens),
-                textAlign: "left",
-              }}
-            >
-              ← Nouveau courrier
-            </Text>
-          </PressableScale>
+          />
         </View>
 
         <View
           style={[
             styles.disclaimerCard,
             {
-              backgroundColor: tokens.surface,
+              backgroundColor: tokens.surfaceSand,
               borderColor: tokens.border,
               borderWidth: tokens.borderWidth,
             },
@@ -939,12 +940,15 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  topBar: {
+  topBarPill: {
+    minHeight: LARGE_TOUCH_TARGET,
+    borderRadius: 999,
+    padding: 8,
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 10,
+    gap: 8,
   },
   backPill: {
     minHeight: MIN_TOUCH_TARGET,
@@ -954,6 +958,7 @@ const styles = StyleSheet.create({
   backPillContent: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 6,
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -981,13 +986,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
   },
-  title: {
-    fontWeight: "800",
-    textAlign: "left",
-  },
-  sender: {
-    fontWeight: "700",
-  },
   audioBlock: {
     gap: 8,
   },
@@ -998,20 +996,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   listenButton: {
-    minHeight: LARGE_TOUCH_TARGET,
     flexBasis: 200,
     flexGrow: 1,
     flexShrink: 1,
-    borderRadius: 16,
-    justifyContent: "center",
-  },
-  listenContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
   },
   rateChip: {
     minHeight: LARGE_TOUCH_TARGET,
@@ -1023,7 +1010,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 10,
   },
   tabPanel: {
@@ -1033,12 +1020,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   card: {
-    borderRadius: 16,
-    padding: 16,
-    gap: 8,
-  },
-  cardTitle: {
-    fontWeight: "800",
+    borderRadius: 18,
+    padding: 18,
+    gap: 10,
   },
   sectionHeader: {
     flexDirection: "row",
@@ -1052,14 +1036,14 @@ const styles = StyleSheet.create({
   },
   sectionListenButton: {
     minHeight: MIN_TOUCH_TARGET,
-    borderRadius: 10,
+    borderRadius: 999,
     justifyContent: "center",
   },
   sectionListenContent: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 8,
   },
   bulletLine: {
@@ -1068,14 +1052,32 @@ const styles = StyleSheet.create({
   panelIntro: {
     textAlign: "left",
   },
-  term: {
-    fontWeight: "800",
+  glossaryCard: {
+    borderRadius: 18,
+    paddingHorizontal: 16,
+    paddingVertical: 4,
   },
-  originalText: {
-    fontFamily: "monospace",
+  glossaryRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 12,
+    paddingVertical: 14,
+  },
+  glossaryBody: {
+    flex: 1,
+    flexShrink: 1,
+    gap: 4,
+  },
+  glossaryExplanation: {
+    flexShrink: 1,
+  },
+  originalCard: {
+    borderRadius: 18,
+    padding: 16,
+    gap: 10,
   },
   errorCard: {
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 14,
     gap: 10,
   },
@@ -1086,7 +1088,7 @@ const styles = StyleSheet.create({
   },
   errorDismiss: {
     minHeight: MIN_TOUCH_TARGET,
-    borderRadius: 10,
+    borderRadius: 999,
     alignSelf: "flex-start",
     justifyContent: "center",
   },
@@ -1096,37 +1098,9 @@ const styles = StyleSheet.create({
   finalActions: {
     gap: 10,
   },
-  primaryButton: {
-    minHeight: LARGE_TOUCH_TARGET,
-    borderRadius: 16,
-    justifyContent: "center",
-  },
-  primaryButtonContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  exportTextBlock: {
-    flex: 1,
-    flexShrink: 1,
-    gap: 2,
-  },
-  secondaryButton: {
-    minHeight: LARGE_TOUCH_TARGET,
-    borderRadius: 16,
-    justifyContent: "center",
-  },
-  secondaryContent: {
-    alignItems: "flex-start",
-    justifyContent: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
   disclaimerCard: {
-    borderRadius: 16,
-    padding: 14,
+    borderRadius: 18,
+    padding: 16,
     gap: 8,
   },
   disclaimerHeader: {
